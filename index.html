@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#848587">
 <title>Planes por Madrid</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light;
-  --bg:#ffffff; --ink:#3b3320; --muted:#8a7f63;
-  --yellow:#fff1a8; --yellow-h:#ffe988; --yellow-line:#f1d96a;
+  color-scheme:dark;
+  --frost:#848587;   /* PANTONE 17-0000 TCX Frost Gray (aprox.) */
+  --raven:#413E3D;   /* PANTONE 19-0000 TCX Raven (aprox.) */
+  --raven-h:#56524f;
+  --white:#ffffff;
   --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -18,71 +20,99 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none !important}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--body)}
+html,body{margin:0;min-height:100%;background:var(--frost);color:var(--white);font-family:var(--body)}
 main{max-width:560px;margin:0 auto;padding:48px 20px 56px;text-align:center}
-h1{font-size:clamp(2.2rem,9vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:0 0 8px;line-height:1.05}
-.sub{color:var(--muted);margin:0 0 28px;font-size:1.05rem}
-.stack{display:flex;flex-direction:column;gap:14px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-button{font:inherit}
-button.fit{display:block;width:100%;font-weight:700;font-size:1.25rem;color:var(--ink);background:var(--yellow);
-  border:2px solid var(--yellow-line);border-radius:20px;padding:20px 24px;cursor:pointer;transition:background .15s,transform .1s}
-.cats button.fit{font-size:1.05rem;padding:16px 10px;border-radius:16px}
-button.fit:hover{background:var(--yellow-h)}
-button.fit:active{transform:scale(.98)}
-button.fit[aria-pressed="true"]{background:var(--yellow-h);border-color:var(--ink)}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.resultado{margin-top:32px;min-height:150px;padding:28px 20px;border:2px dashed var(--yellow-line);border-radius:20px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.vacio{color:var(--muted)}
-.nombre{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1.1;margin:0;overflow-wrap:anywhere}
-.tipo{display:inline-block;background:var(--yellow);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:500}
-.otra,.volver{font-size:1rem;background:#fff;color:var(--ink);border:2px solid var(--yellow-line);border-radius:999px;padding:10px 20px;cursor:pointer}
-.otra{margin-top:14px}
-.volver{margin-top:28px;width:100%;font-size:1.05rem;padding:14px 20px}
-.otra:hover,.volver:hover{background:var(--yellow)}
-.dir{margin-top:6px;width:100%}
-.dir select{font-size:1rem;padding:8px 12px;border-radius:12px;border:2px solid var(--yellow-line);background:#fff;color:var(--ink);max-width:100%;margin-bottom:12px}
-.maps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.maps a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--yellow);border:2px solid var(--yellow-line);
-  border-radius:999px;padding:10px 18px;font-weight:700;font-size:.95rem}
-.maps a:hover{background:var(--yellow-h)}
-.todos{margin-top:16px;font-size:.95rem;color:var(--muted)}
-.todos summary{cursor:pointer}
-.todos ul{list-style:none;padding:0;margin:8px 0 0}
-.todos li{padding:2px 0}
-.alea-btn{margin-top:26px}
+h1{font-size:clamp(2.3rem,10vw,3.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 28px}
+#inicio{min-height:45vh;display:flex;flex-direction:column;justify-content:center}
+.sub{margin:0 0 22px;font-size:1.1rem;font-weight:500}
 .cat-titulo{font-size:1.6rem;font-weight:800;margin:0 0 20px}
-.item{display:block}
-.item.abierto button.fit{background:var(--yellow-h);border-bottom-left-radius:0;border-bottom-right-radius:0}
-.panel{border:2px solid var(--yellow-line);border-top:0;border-radius:0 0 20px 20px;padding:18px 14px 20px;background:#fffbe3}
-.panel .dir{margin-top:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;font-weight:700;font-size:1.15rem;
+  color:var(--white);background:var(--raven);border:2px solid var(--white);border-radius:16px;padding:17px 18px;cursor:pointer;
+  text-align:left;transition:background .15s,transform .1s}
+.btn:hover{background:var(--raven-h)}
+.btn:active{transform:scale(.985)}
+.btn.centro{justify-content:center;text-align:center}
+.grande{font-size:1.4rem;padding:22px 18px;justify-content:center;text-align:center}
+.sep{margin-top:22px}
+.volver{margin-top:26px;justify-content:center;text-align:center}
+.badge{font-size:.95rem;font-weight:700;white-space:nowrap}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.item.abierto .btn{border-bottom-left-radius:0;border-bottom-right-radius:0;background:var(--raven-h)}
+.panel{border:2px solid var(--white);border-top:0;border-radius:0 0 16px 16px;padding:18px 16px 20px;background:var(--raven)}
+.valo{text-align:center;margin-bottom:6px}
+.valo label{display:block;font-size:.9rem;margin-bottom:4px}
+.stars{display:flex;justify-content:center;gap:2px;margin-bottom:10px}
+.stars button{background:none;border:0;color:var(--white);font-size:2rem;line-height:1;padding:2px 6px;cursor:pointer}
+.valo textarea{width:100%;min-height:72px;background:#2f2c2b;color:var(--white);border:1px solid rgba(255,255,255,.7);
+  border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;resize:vertical}
+.valo textarea::placeholder{color:rgba(255,255,255,.7)}
+.dir{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3);width:100%}
+.dir select{font:inherit;font-size:1rem;padding:9px 12px;border-radius:12px;border:2px solid var(--white);background:var(--raven);color:var(--white);max-width:100%;margin-bottom:12px}
+.maps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.maps a{display:inline-block;text-decoration:none;color:var(--white);background:var(--raven);border:2px solid var(--white);
+  border-radius:12px;padding:11px 20px;font-weight:700;font-size:1rem}
+.maps a:hover{background:var(--raven-h)}
+.resultado{min-height:170px;padding:26px 18px;border:2px solid var(--white);border-radius:20px;background:var(--raven);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.nombre{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1.1;margin:0;overflow-wrap:anywhere}
+.tipo{display:inline-block;border:1px solid var(--white);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:500}
+.otra{margin-top:14px;width:auto;padding:12px 24px;justify-content:center}
 .pop{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}button.fit{transition:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.btn{transition:none}}
+:root{--body:"Press Start 2P","Courier New",monospace}
+html,body{font-weight:400}
+h1{font-weight:400;font-size:clamp(1.05rem,5vw,1.9rem);line-height:1.4;letter-spacing:0;margin-bottom:34px}
+.sub{font-size:.8rem;line-height:1.6;font-weight:400}
+.cat-titulo{font-size:1rem;font-weight:400;line-height:1.5}
+.btn{justify-content:center;text-align:center;gap:8px;font-weight:400;font-size:.78rem;line-height:1.6;padding:16px 12px;overflow-wrap:anywhere}
+.grande{font-size:.95rem;padding:22px 12px}
+.badge{font-weight:400;font-size:.7rem}
+.stars button{font-family:system-ui,sans-serif}
+.valo label{font-size:.65rem;line-height:1.6}
+.valo textarea{font-family:var(--body);font-size:.68rem;line-height:1.6}
+.dir select{font-family:var(--body);font-size:.68rem}
+.maps a{font-weight:400;font-size:.7rem;padding:12px 14px}
+.nombre{font-size:clamp(1rem,4.6vw,1.5rem);font-weight:400;line-height:1.45}
+.tipo{font-size:.62rem;line-height:1.6;font-weight:400}
+.otra{font-size:.75rem}
 </style>
 </head>
 <body>
 <main>
   <h1>Planes por Madrid</h1>
-  <section id="home">
-    <p class="sub">¿Qué te apetece?</p>
-    <div class="cats" id="cats" role="group" aria-label="Categorías"></div>
-    <button type="button" class="fit alea-btn" id="btnAlea"><span>Aleatorio</span></button>
+
+  <section id="inicio">
+    <button type="button" class="btn grande" id="btnEncuentra">Encuentra un sitio</button>
   </section>
+
+  <section id="elegir" hidden>
+    <p class="sub">¿Qué buscas?</p>
+    <div class="stack">
+      <button type="button" class="btn" id="btnRest">Restaurantes</button>
+      <button type="button" class="btn" id="btnCaf">Cafeterías</button>
+    </div>
+    <button type="button" class="btn volver">Volver</button>
+  </section>
+
+  <section id="rest" hidden>
+    <p class="sub">Elige el tipo de comida</p>
+    <div class="stack" id="tipos"></div>
+    <button type="button" class="btn grande sep" id="btnRestAlea">Aleatorio</button>
+    <button type="button" class="btn volver">Volver</button>
+  </section>
+
   <section id="lista" hidden>
     <h2 class="cat-titulo" id="listaTitulo"></h2>
+    <button type="button" class="btn centro" id="btnListaAlea" hidden style="margin-bottom:14px">Aleatorio</button>
     <div class="stack" id="items"></div>
-    <button type="button" class="volver" id="btnVolver2">Volver</button>
+    <button type="button" class="btn volver">Volver</button>
   </section>
+
   <section id="alea" hidden>
-    <p class="sub">Deja que decida la suerte.</p>
-    <div class="stack" role="group" aria-label="Tipo de plan">
-      <button type="button" class="fit" data-pool="restaurantes" data-max="54" aria-pressed="false"><span>Restaurantes</span></button>
-      <button type="button" class="fit" data-pool="cafeterias" data-max="54" aria-pressed="false"><span>Cafeterías</span></button>
-    </div>
-    <div class="resultado" id="res2" aria-live="polite"><span class="vacio">Elige una opción para ver tu plan.</span></div>
-    <button type="button" class="volver" id="btnVolver">Volver</button>
+    <div class="resultado" id="res" aria-live="polite"></div>
+    <button type="button" class="btn volver">Volver</button>
   </section>
 </main>
 <script>
@@ -91,21 +121,22 @@ var R = {
   "Japonés": ["La Monarracha","Kuikku","Sushi Bar Padre Damián","Akiro","Ponja"],
   "Chino y noodles": [["Biang Biang Bar","noodles"],["Jin Yun Shao Bing","panes rellenos"],"Katsu Chino"],
   "Tailandés y asiático": [["Casa Pei","tailandés"],"Baovan","Bambao","Yoppo Club"],
-  "Italiano": [["Naked & Sated","pasta"],["Pummarola (pizza)","en Pozuelo"],"Not From Italy (pizza)","Mo de Movimiento","NAP (pizza)","Circo Popolare","L’Antica Trattoria","Taberna Nonetta","Borbotta","Trattoria de Alfredo",["Focacciamo","focaccias"],"Mandarosso","Sardo Madrid",["Manifesto 13","italiana con toque peruano"]],
+  "Italiano": [["Naked & Sated","pasta"],["Pummarola (pizza)","en Pozuelo"],"Not From Italy (pizza)","Mo de Movimiento","NAP (pizza)","Circo Popolare","L’Antica Trattoria","Taberna Nonetta","Borbotta","Trattoria de Alfredo",["Focacciamo","focaccias"],"Mandarosso","Sardo Madrid",["Manifesto 13","italiana con toque peruano"],"Pomo","Trattoria Pulcinella"],
   "Hamburguesas y bocadillos": ["Pacífico Madrid",["La Prensa","smash burgers"],["Galgo","smash burgers"],"Manteca Burger","Burger Jazz","Antonias",["Alright","americana y BBQ"],"Apetito House","San Guchito","Bocátame Madrid","Chez Pepito","Perris","Nolita"],
   "Carnes y brasas": ["Charrúa",["Cilindro","unos 30 € por persona"],["La Vaquería","Collado Villalba"],"Tramo"],
   "Pescados y mariscos": ["El Doble","El Virrey","Ultramarinos Marín","Fishers Madrid",["Paco Meralgo","en Barcelona"]],
   "Ensaladas y ligero": ["Greta Salad Bar","Olea","Auakate"],
   "Internacional y fusión": [["Llama Inn","peruana"],["Fattush","libanesa"],["TonTon","restaurante y bar de vinos"],"Farah","Persimmons","Tribeca Bistro","Fluid","Araia","Casa Victoria","Casa Canito","El Buen"],
-  "Tapas y cocina tradicional": ["Casa Dani","Gran Café Santander","Juana la Loca","Celso y Manolo","Macareno","Josefita","Makkila","Treze Bar","Neotaberna Miguelín","Las Bridas desde 1972","La López","La Tasca Suprema","El Economato","Casa Vito","Bar Serranito","Tasquita de los Ochoa","Taberna Martha",["Obrera","Madrid Río"],"Bar Trafalgar","Cotorrita","Croqueta y Botellín","Hermanos Vinagre","Barrutia y el 9","Casa Bucho","Abrelatas","Nato","Bar Cóctel","La Capa","La Esperanza","Casa Gerardo","Cuenllas","House Gildas","Bocado Madrid","Corchito","Velarde 13","Tasca Barea"],
-  "Vinos, vermut y aperitivo": ["Gota","Glop Vinos",["Propaganda","Jorge Juan"],"Caiño","Gastón Wine Bar","Casa Neutrale",["Casa Camacho","vermut"],["Casa Botella","plan de cita"],"Querido Martínez","CanViu","Malamente","Varro","Tempranillo","Masa Vins",["Azumbre","vinos, embutidos y quesos"],["Bar Frecuencia","vinos, cócteles y DJ"],["La Estrella","cócteles"],["Ancho Madrid","Chamberí"]],
+  "Tapas y cocina tradicional": ["Casa Dani","Gran Café Santander","Juana la Loca","Celso y Manolo","Macareno","Josefita","Makkila","Treze Bar","Neotaberna Miguelín","Las Bridas desde 1972","La López","La Tasca Suprema","El Economato","Casa Vito","Bar Serranito","Tasquita de los Ochoa","Taberna Martha",["Obrera","Madrid Río"],"Bar Trafalgar","Cotorrita","Croqueta y Botellín","Hermanos Vinagre","Barrutia y el 9","Casa Bucho","Abrelatas","Nato","Bar Cóctel","La Capa","La Esperanza","Casa Gerardo","Cuenllas","House Gildas","Bocado Madrid","Corchito","Velarde 13","Tasca Barea","Taberna de la Daniela Bernabéu"],
+  "Vinos, vermut y aperitivo": ["Gota","Casa Badia",["Propaganda","Jorge Juan"],"Caiño","Gastón Wine Bar","Casa Neutrale",["Casa Camacho","vermut"],["Casa Botella","plan de cita"],"Querido Martínez","CanViu","Malamente","Varro","Tempranillo","Masa Vins",["Azumbre","vinos, embutidos y quesos"],["Bar Frecuencia","vinos, cócteles y DJ"],["La Estrella","cócteles"],["Ancho Madrid","Chamberí"],"Caja de Cerillas","Mantecón"],
   "Cena especial": ["Fismuler","Torcuato","Los 33","Norah","Nube Madrid","Aredna","Nacha","Her","Hilo"]
 };
 var C = {
   "Ya probada": ["Pava","Hola Coffee","Pai",["Casa Neutrale","desayuno"],["Clima Cafecito","buen café, el resto sin más"]],
-  "Cafetería": ["Dosis","La Papa",["Gosto Café","brunch"],"Casa Batata","The Little Big Café","Unfltrd Coffee","La Bicicleta Café","Cofi","Faraday","En Bruto","3 Nice and Tasty","East Cream","Churrería Manosanta","El Gordito","Cafeteando","Alma Nomad Fábrica","Baba","Bistró","Pan y Pepinillos",["Norah","brunch y café de especialidad"],"Greta Salad Bar","Naked & Sated","Gran Café Santander","La Cabra"],
+  "Cafetería": ["Dosis","La Papa",["Gosto Café","brunch"],"Casa Batata","The Little Big Café","Unfltrd Coffee","La Bicicleta Café","Cofi","Faraday","En Bruto","3 Nice and Tasty","East Cream","Churrería Manosanta","El Gordito","Cafeteando","Alma Nomad Fábrica","Baba","Bistró","Pan y Pepinillos",["Norah","brunch y café de especialidad"],"Greta Salad Bar","Naked & Sated","Gran Café Santander","La Cabra","DOT","Utopico","Maria Peperina"],
   "Heladería": [["Lolli Gelato","helados y postres"]]
 };
+
 
 var DIRS={
   "NAP":[["Lavapiés","C. del Ave María, 19, 28012 Madrid",40.4108,-3.7006],["Malasaña","C. de San Bernardo, 51, 28015 Madrid",40.4255,-3.7075],["Chueca","C. de Víctor Hugo, 5, 28004 Madrid",40.4202,-3.6982],["Chamberí","C. del Cardenal Cisneros, 38, 28010 Madrid",40.4320,-3.7021],["Goya","C. del General Díaz Porlier, 1, 28001 Madrid",40.4242,-3.6774],["Usera","C. de Antonio López, 237, 28041 Madrid",40.3802,-3.6952]],
@@ -127,7 +158,15 @@ var DIRS={
   "Casa Neutrale":[["Chamberí (Santísima Trinidad)","C. de la Santísima Trinidad, 6, Madrid",40.4354,-3.7004],["Justicia (Amador de los Ríos)","C. de Amador de los Ríos, 1, Madrid",40.4270,-3.6914]],
   "Masa Vins":[["Chamberí","C. de Trafalgar, 22, Madrid",40.4323,-3.7006]],
   "Azumbre":[["Chamberí","Paseo de Eduardo Dato, 13, Madrid",40.4332,-3.6941]],
-  "Glop Vinos":[["Chamberí","C. de Fernando el Católico, 6, Madrid",40.4339,-3.7066]],
+  "Casa Badia":[["","C. de Fernando el Católico, 6, Madrid",40.4339,-3.7066]],
+  "Caja de Cerillas":[["","C. de Donoso Cortés, 8, Madrid",40.4362,-3.7055]],
+  "Mantecón":[["","C. del Espíritu Santo, 28, Madrid",40.4255,-3.7037]],
+  "DOT":[["","C. de Eugenio Sellés, 6, Madrid",40.3960,-3.6989]],
+  "Pomo":[["","C. de Manuel Fernández y González, 10, Madrid",40.4152,-3.6990]],
+  "Trattoria Pulcinella":[["","C. de Regueros, 7, Madrid",40.4247,-3.6966]],
+  "Taberna de la Daniela Bernabéu":[["","C. de Gutiérrez Solana, 2, Madrid",40.4506,-3.6890]],
+  "Utopico":[["Juan Bravo","C. de Juan Bravo, 27, Madrid",40.4329,-3.6800],["Matbakh (Don Ramón de la Cruz)","C. de Don Ramón de la Cruz, 48, Madrid",40.4287,-3.6779],["Roastery (Teruel)","C. de Teruel, 26, Madrid",40.4513,-3.7013]],
+  "Maria Peperina":[["","C. de Carvajales, 12, Madrid",40.3995,-3.7029]],
   "CanViu":[["Chamberí","C. de Santa Engracia, 27, Madrid",40.4310,-3.6973]],
   "Querido Martínez":[["Chamberí","C. de Caracas, 1, Madrid",40.4309,-3.6966]],
   "Varro":[["Salamanca","C. de Serrano, 93, Madrid",40.4375,-3.6865]],
@@ -261,11 +300,47 @@ var DIRS={
   "Borbotta":[["Barcelona","Carrer del Sabateret, 4, Barcelona",41.3858,2.1823]],
   "Fluid":[["","C. del Conde Duque, 14, Madrid",40.4264,-3.7111]],
 };
+
+var $=function(s){ return document.querySelector(s); };
 var miPos=null, ubicEstado=0;
 function limpio(n){ return n.replace(/\s*\(.*\)\s*$/,""); }
 function km(a,b,c,d){ var r=Math.PI/180, x=(c-a)*r, y=(d-b)*r*Math.cos((a+c)/2*r); return 6371*Math.sqrt(x*x+y*y); }
 function fmt(k){ return k<1 ? (Math.round(k*100)*10)+" m" : k.toFixed(1).replace(".",",")+" km"; }
 function dist(l){ return km(miPos[0],miPos[1],l[2],l[3]); }
+
+/* ---------- Valoraciones (se guardan en este dispositivo) ---------- */
+var KEY="planes-madrid-v1", DATOS={};
+try{ DATOS=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ DATOS={}; }
+function guardar(){ try{ localStorage.setItem(KEY,JSON.stringify(DATOS)); }catch(e){} }
+function valoracion(k,onChange){
+  var box=document.createElement("div"); box.className="valo";
+  var lab=document.createElement("label"); lab.textContent="Tu valoración"; box.appendChild(lab);
+  var fila=document.createElement("div"); fila.className="stars"; box.appendChild(fila);
+  var btns=[];
+  function pintar(){
+    var e=(DATOS[k]&&DATOS[k].e)||0;
+    btns.forEach(function(b,i){ b.textContent=i<e?"★":"☆"; b.setAttribute("aria-pressed",i<e?"true":"false"); });
+  }
+  for(var i=1;i<=5;i++){
+    (function(n){
+      var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",n+(n===1?" estrella":" estrellas"));
+      b.addEventListener("click",function(){
+        DATOS[k]=DATOS[k]||{};
+        DATOS[k].e=(DATOS[k].e===n)?0:n;
+        guardar(); pintar(); if(onChange) onChange();
+      });
+      btns.push(b); fila.appendChild(b);
+    })(i);
+  }
+  var ta=document.createElement("textarea"); ta.placeholder="Añade un comentario…"; ta.setAttribute("aria-label","Comentario");
+  ta.value=(DATOS[k]&&DATOS[k].c)||"";
+  ta.addEventListener("input",function(){ DATOS[k]=DATOS[k]||{}; DATOS[k].c=ta.value; guardar(); });
+  box.appendChild(ta);
+  pintar();
+  return box;
+}
+
+/* ---------- Dirección y mapas ---------- */
 function construir(base){
   var lugares=DIRS[base], lista=lugares?lugares.slice():null;
   if(lista && miPos) lista.sort(function(p,q){ return dist(p)-dist(q); });
@@ -306,19 +381,19 @@ function construir(base){
 }
 function agregarDireccion(cont,nombre){ cont.appendChild(construir(limpio(nombre))); }
 
+/* ---------- Datos ---------- */
 function aplanar(grupos){
   var out=[];
   Object.keys(grupos).forEach(function(tipo){
-    grupos[tipo].forEach(function(e){
-      out.push({nombre:Array.isArray(e)?e[0]:e,tipo:tipo,nota:Array.isArray(e)?e[1]:""});
-    });
+    grupos[tipo].forEach(function(e){ out.push({nombre:Array.isArray(e)?e[0]:e,tipo:tipo}); });
   });
   return out;
 }
 function g1(n){ var o={}; o[n]=R[n]; return aplanar(o); }
 function porNombres(l){ return aplanar(R).filter(function(e){ return l.indexOf(e.nombre)>-1; }); }
-var POOLS={restaurantes:aplanar(R),cafeterias:aplanar(C)};
-var CATS=[
+var POOL_R=aplanar(R), POOL_C=aplanar(C);
+POOL_C.forEach(function(e){ if(e.tipo==="Ya probada") e.tipo="Cafetería"; });
+var TIPOS=[
   ["Hamburguesa", porNombres(["Pacífico Madrid","La Prensa","Galgo","Manteca Burger","Burger Jazz","Antonias","Alright"])],
   ["Italiano y pizza", g1("Italiano")],
   ["Tapas", g1("Tapas y cocina tradicional")],
@@ -332,55 +407,31 @@ var CATS=[
   ["Pescado y marisco", g1("Pescados y mariscos")],
   ["Ensaladas", g1("Ensaladas y ligero")],
   ["Internacional", g1("Internacional y fusión")],
-  ["Cena especial", g1("Cena especial")],
-  ["Café", aplanar({"Ya probada":C["Ya probada"],"Cafetería":C["Cafetería"]})],
-  ["Helado", aplanar({"Heladería":C["Heladería"]})]
+  ["Cena especial", g1("Cena especial")]
 ];
-var ultimo={};
-function sortear(lista,clave){
-  var it;
-  do{ it=lista[Math.floor(Math.random()*lista.length)]; }
-  while(lista.length>1 && ultimo[clave]===it.nombre);
-  ultimo[clave]=it.nombre; return it;
-}
-function mostrar(cont,item,otra,lista,etiqueta){
-  cont.innerHTML="";
-  var h=document.createElement("p"); h.className="nombre pop"; h.textContent=item.nombre;
-  var t=document.createElement("span"); t.className="tipo"; t.textContent=item.tipo;
-  cont.appendChild(h); cont.appendChild(t);
-  agregarDireccion(cont,item.nombre);
-  var o=document.createElement("button"); o.type="button"; o.className="otra"; o.textContent="Otra opción";
-  o.addEventListener("click",otra); cont.appendChild(o);
-}
-function $(s){ return document.querySelector(s); }
-var cats=$("#cats");
-CATS.forEach(function(c){
-  var b=document.createElement("button"); b.type="button"; b.className="fit"; b.dataset.max="26";
-  b.setAttribute("aria-pressed","false");
-  var sp=document.createElement("span"); sp.textContent=c[0]; b.appendChild(sp);
-  b.addEventListener("click",function(){ abrirLista(c); });
-  cats.appendChild(b);
-});
-document.querySelectorAll("[data-pool]").forEach(function(b){
-  b.addEventListener("click",function(){
-    var k=b.dataset.pool, lista=POOLS[k];
-    document.querySelectorAll("[data-pool]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
-    var go=function(){ mostrar($("#res2"),sortear(lista,k),go); };
-    go();
-  });
-});
-function fitAll(){}
-function vista(n){
-  ["home","lista","alea"].forEach(function(id){ $("#"+id).hidden=(id!==n); });
-  window.scrollTo(0,0);
-}
-function abrirLista(c){
-  $("#listaTitulo").textContent=c[0];
+
+/* ---------- Navegación ---------- */
+var hist=["inicio"], VISTAS=["inicio","elegir","rest","lista","alea"];
+function ver(n){ VISTAS.forEach(function(id){ $("#"+id).hidden=(id!==n); }); window.scrollTo(0,0); }
+function ir(n){ hist.push(n); ver(n); }
+function atras(){ if(hist.length>1) hist.pop(); ver(hist[hist.length-1]); }
+document.querySelectorAll(".volver").forEach(function(b){ b.addEventListener("click",atras); });
+
+/* ---------- Lista desplegable ---------- */
+function abrirLista(titulo,lista,conAlea,pool){
+  $("#listaTitulo").textContent=titulo;
+  var ba=$("#btnListaAlea"); ba.hidden=!conAlea;
+  ba.onclick=function(){ aleatorio(pool,"c"); };
   var cont=$("#items"); cont.innerHTML="";
-  c[1].forEach(function(e){
+  lista.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre,"es",{sensitivity:"base"}); }).forEach(function(e){
+    var k=limpio(e.nombre);
     var it=document.createElement("div"); it.className="item";
-    var b=document.createElement("button"); b.type="button"; b.className="fit"; b.setAttribute("aria-expanded","false");
-    var sp=document.createElement("span"); sp.textContent=e.nombre; b.appendChild(sp);
+    var b=document.createElement("button"); b.type="button"; b.className="btn"; b.setAttribute("aria-expanded","false");
+    var nm=document.createElement("span"); nm.textContent=e.nombre;
+    var badge=document.createElement("span"); badge.className="badge";
+    function marca(){ var d=DATOS[k]; badge.textContent=(d&&d.e)?"★ "+d.e:""; }
+    marca();
+    b.appendChild(nm); b.appendChild(badge);
     var panel=document.createElement("div"); panel.className="panel"; panel.hidden=true;
     b.addEventListener("click",function(){
       var abrir=panel.hidden;
@@ -388,21 +439,50 @@ function abrirLista(c){
         o.classList.remove("abierto"); o.querySelector(".panel").hidden=true; o.firstChild.setAttribute("aria-expanded","false");
       });
       if(abrir){
-        if(!panel.firstChild) agregarDireccion(panel,e.nombre);
+        if(!panel.firstChild){ panel.appendChild(valoracion(k,marca)); agregarDireccion(panel,e.nombre); }
         panel.hidden=false; it.classList.add("abierto"); b.setAttribute("aria-expanded","true");
         it.scrollIntoView({block:"nearest",behavior:"smooth"});
       }
     });
     it.appendChild(b); it.appendChild(panel); cont.appendChild(it);
   });
-  vista("lista");
+  ir("lista");
 }
-$("#btnAlea").addEventListener("click",function(){ vista("alea"); });
-$("#btnVolver").addEventListener("click",function(){ vista("home"); });
-$("#btnVolver2").addEventListener("click",function(){ vista("home"); });
-window.addEventListener("resize",fitAll);
-if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
-fitAll();
+
+/* ---------- Aleatorio ---------- */
+var ultimo={};
+function sortear(lista,clave){
+  var it;
+  do{ it=lista[Math.floor(Math.random()*lista.length)]; }
+  while(lista.length>1 && ultimo[clave]===it.nombre);
+  ultimo[clave]=it.nombre; return it;
+}
+function tarjeta(item,otra){
+  var cont=$("#res"); cont.innerHTML="";
+  var h=document.createElement("p"); h.className="nombre pop"; h.textContent=item.nombre;
+  var t=document.createElement("span"); t.className="tipo"; t.textContent=item.tipo;
+  cont.appendChild(h); cont.appendChild(t);
+  agregarDireccion(cont,item.nombre);
+  var o=document.createElement("button"); o.type="button"; o.className="btn otra"; o.textContent="Otra opción";
+  o.addEventListener("click",otra); cont.appendChild(o);
+}
+function aleatorio(pool,clave){
+  var go=function(){ tarjeta(sortear(pool,clave),go); };
+  go();
+  if(hist[hist.length-1]!=="alea") ir("alea");
+}
+
+/* ---------- Pantallas ---------- */
+var tipos=$("#tipos");
+TIPOS.forEach(function(t){
+  var b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=t[0];
+  b.addEventListener("click",function(){ abrirLista(t[0],t[1],false); });
+  tipos.appendChild(b);
+});
+$("#btnEncuentra").addEventListener("click",function(){ ir("elegir"); });
+$("#btnRest").addEventListener("click",function(){ ir("rest"); });
+$("#btnCaf").addEventListener("click",function(){ abrirLista("Cafeterías",POOL_C,true,POOL_C); });
+$("#btnRestAlea").addEventListener("click",function(){ aleatorio(POOL_R,"r"); });
 </script>
 </body>
 </html>
