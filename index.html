@@ -77,6 +77,14 @@ h1{font-weight:800;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.05;letter-sp
 .tipo{font-size:.95rem;line-height:1.3;font-weight:500}
 .otra{font-size:1rem}
 .guardado{margin:6px 0 0;font-size:.85rem;min-height:1.2em}
+main{padding-bottom:120px}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));
+  background:var(--frost);border-top:1px solid rgba(255,255,255,.35)}
+#barra .btn{max-width:520px;margin:0 auto}
+.seg{display:flex;border:2px solid var(--white);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:1.05rem;color:var(--white);background:var(--raven);border:0;padding:14px 8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--raven)}
+.resultado{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -88,41 +96,35 @@ h1{font-weight:800;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.05;letter-sp
   </section>
 
   <section id="elegir" hidden>
-    <p class="sub">¿Qué buscas?</p>
+    <h2 class="cat-titulo">¿Qué buscas?</h2>
     <div class="stack">
       <button type="button" class="btn" id="btnRest">Restaurantes</button>
       <button type="button" class="btn" id="btnCaf">Cafeterías</button>
     </div>
     <button type="button" class="btn grande sep" id="btnAlea">Aleatorio</button>
-    <button type="button" class="btn volver">Volver</button>
-  </section>
-
-  <section id="aleaTipo" hidden>
-    <p class="sub">¿Aleatorio de qué?</p>
-    <div class="stack">
-      <button type="button" class="btn" id="btnARest">Restaurantes</button>
-      <button type="button" class="btn" id="btnACaf">Cafeterías</button>
-    </div>
-    <button type="button" class="btn volver">Volver</button>
   </section>
 
   <section id="rest" hidden>
-    <p class="sub">Elige el tipo de comida</p>
+    <h2 class="cat-titulo">Tipo de comida</h2>
     <div class="stack" id="tipos"></div>
-    <button type="button" class="btn volver">Volver</button>
   </section>
 
   <section id="lista" hidden>
     <h2 class="cat-titulo" id="listaTitulo"></h2>
     <div class="stack" id="items"></div>
-    <button type="button" class="btn volver">Volver</button>
   </section>
 
   <section id="alea" hidden>
+    <h2 class="cat-titulo">Aleatorio</h2>
+    <div class="seg" role="group" aria-label="Tipo de sitio">
+      <button type="button" id="segR" aria-pressed="true">Restaurantes</button>
+      <button type="button" id="segC" aria-pressed="false">Cafeterías</button>
+    </div>
     <div class="resultado" id="res" aria-live="polite"></div>
-    <button type="button" class="btn volver">Volver</button>
+    <button type="button" class="btn grande sep" id="btnOtra">Otra opción</button>
   </section>
 </main>
+<nav id="barra" hidden><button type="button" class="btn" id="btnVolver">Volver</button></nav>
 <script>
 var R = {
   "Mexicano": ["Tiki Taco","Bakan Madrid","Tacos La Ventiocho","La Once Mil","Julieta Lemon","La Diavla","Regañadientes","Insurgente"],
@@ -422,11 +424,15 @@ var TIPOS=[
 ];
 
 /* ---------- Navegación ---------- */
-var hist=["inicio"], VISTAS=["inicio","elegir","aleaTipo","rest","lista","alea"];
-function ver(n){ VISTAS.forEach(function(id){ $("#"+id).hidden=(id!==n); }); window.scrollTo(0,0); }
-function ir(n){ hist.push(n); ver(n); }
-function atras(){ if(hist.length>1) hist.pop(); ver(hist[hist.length-1]); }
-document.querySelectorAll(".volver").forEach(function(b){ b.addEventListener("click",atras); });
+var hist=["inicio"], pos=[0], VISTAS=["inicio","elegir","rest","lista","alea"];
+function ver(n,y){
+  VISTAS.forEach(function(id){ $("#"+id).hidden=(id!==n); });
+  $("#barra").hidden=(n==="inicio");
+  window.scrollTo(0,y||0);
+}
+function ir(n){ pos[pos.length-1]=window.scrollY; hist.push(n); pos.push(0); ver(n); }
+function atras(){ if(hist.length>1){ hist.pop(); pos.pop(); } ver(hist[hist.length-1],pos[pos.length-1]); }
+$("#btnVolver").addEventListener("click",atras);
 
 /* ---------- Lista desplegable ---------- */
 function abrirLista(titulo,lista,conAlea,pool){
@@ -456,26 +462,26 @@ function abrirLista(titulo,lista,conAlea,pool){
 }
 
 /* ---------- Aleatorio ---------- */
-var ultimo={};
+var ultimo={}, aleaTipo="r";
 function sortear(lista,clave){
   var it;
   do{ it=lista[Math.floor(Math.random()*lista.length)]; }
   while(lista.length>1 && ultimo[clave]===it.nombre);
   ultimo[clave]=it.nombre; return it;
 }
-function tarjeta(item,otra){
+function tarjeta(item){
   var cont=$("#res"); cont.innerHTML="";
   var h=document.createElement("p"); h.className="nombre pop"; h.textContent=item.nombre;
   var t=document.createElement("span"); t.className="tipo"; t.textContent=item.tipo;
   cont.appendChild(h); cont.appendChild(t);
   agregarDireccion(cont,item.nombre);
-  var o=document.createElement("button"); o.type="button"; o.className="btn otra"; o.textContent="Otra opción";
-  o.addEventListener("click",otra); cont.appendChild(o);
 }
-function aleatorio(pool,clave){
-  var go=function(){ tarjeta(sortear(pool,clave),go); };
-  go();
-  if(hist[hist.length-1]!=="alea") ir("alea");
+function sorteoAlea(){ tarjeta(sortear(aleaTipo==="r"?POOL_R:POOL_C,aleaTipo)); }
+function setTipo(t){
+  aleaTipo=t;
+  $("#segR").setAttribute("aria-pressed",t==="r"?"true":"false");
+  $("#segC").setAttribute("aria-pressed",t==="c"?"true":"false");
+  sorteoAlea();
 }
 
 /* ---------- Pantallas ---------- */
@@ -488,9 +494,10 @@ TIPOS.forEach(function(t){
 $("#btnEncuentra").addEventListener("click",function(){ ir("elegir"); });
 $("#btnRest").addEventListener("click",function(){ ir("rest"); });
 $("#btnCaf").addEventListener("click",function(){ abrirLista("Cafeterías",POOL_C); });
-$("#btnAlea").addEventListener("click",function(){ ir("aleaTipo"); });
-$("#btnARest").addEventListener("click",function(){ aleatorio(POOL_R,"r"); });
-$("#btnACaf").addEventListener("click",function(){ aleatorio(POOL_C,"c"); });
+$("#btnAlea").addEventListener("click",function(){ setTipo("r"); ir("alea"); });
+$("#segR").addEventListener("click",function(){ setTipo("r"); });
+$("#segC").addEventListener("click",function(){ setTipo("c"); });
+$("#btnOtra").addEventListener("click",sorteoAlea);
 </script>
 </body>
 </html>
