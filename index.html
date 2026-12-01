@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#848587">
 <title>Planes por Madrid</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -13,7 +13,7 @@
   --raven:#413E3D;   /* PANTONE 19-0000 TCX Raven (aprox.) */
   --raven-h:#56524f;
   --white:#ffffff;
-  --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Science Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -61,22 +61,22 @@ button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible
 .pop{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pop{animation:none}.btn{transition:none}}
-:root{--body:"Press Start 2P","Courier New",monospace}
 html,body{font-weight:400}
-h1{font-weight:400;font-size:clamp(1.05rem,5vw,1.9rem);line-height:1.4;letter-spacing:0;margin-bottom:34px}
-.sub{font-size:.8rem;line-height:1.6;font-weight:400}
-.cat-titulo{font-size:1rem;font-weight:400;line-height:1.5}
-.btn{justify-content:center;text-align:center;gap:8px;font-weight:400;font-size:.78rem;line-height:1.6;padding:16px 12px;overflow-wrap:anywhere}
-.grande{font-size:.95rem;padding:22px 12px}
-.badge{font-weight:400;font-size:.7rem}
+h1{font-weight:800;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:28px}
+.sub{font-size:1.1rem;line-height:1.4;font-weight:500}
+.cat-titulo{font-size:1.6rem;font-weight:800;line-height:1.2}
+.btn{justify-content:center;text-align:center;gap:10px;font-weight:700;font-size:1.15rem;line-height:1.25;padding:17px 14px;overflow-wrap:anywhere}
+.grande{font-size:1.4rem;padding:22px 14px}
+.badge{font-weight:700;font-size:.95rem}
 .stars button{font-family:system-ui,sans-serif}
-.valo label{font-size:.65rem;line-height:1.6}
-.valo textarea{font-family:var(--body);font-size:.68rem;line-height:1.6}
-.dir select{font-family:var(--body);font-size:.68rem}
-.maps a{font-weight:400;font-size:.7rem;padding:12px 14px}
-.nombre{font-size:clamp(1rem,4.6vw,1.5rem);font-weight:400;line-height:1.45}
-.tipo{font-size:.62rem;line-height:1.6;font-weight:400}
-.otra{font-size:.75rem}
+.valo label{font-size:.95rem;line-height:1.3}
+.valo textarea{font-family:var(--body);font-size:1rem;line-height:1.4}
+.dir select{font-family:var(--body);font-size:1rem}
+.maps a{font-weight:700;font-size:1rem;padding:11px 20px}
+.nombre{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1.1}
+.tipo{font-size:.95rem;line-height:1.3;font-weight:500}
+.otra{font-size:1rem}
+.guardado{margin:6px 0 0;font-size:.85rem;min-height:1.2em}
 </style>
 </head>
 <body>
@@ -93,19 +93,27 @@ h1{font-weight:400;font-size:clamp(1.05rem,5vw,1.9rem);line-height:1.4;letter-sp
       <button type="button" class="btn" id="btnRest">Restaurantes</button>
       <button type="button" class="btn" id="btnCaf">Cafeterías</button>
     </div>
+    <button type="button" class="btn grande sep" id="btnAlea">Aleatorio</button>
+    <button type="button" class="btn volver">Volver</button>
+  </section>
+
+  <section id="aleaTipo" hidden>
+    <p class="sub">¿Aleatorio de qué?</p>
+    <div class="stack">
+      <button type="button" class="btn" id="btnARest">Restaurantes</button>
+      <button type="button" class="btn" id="btnACaf">Cafeterías</button>
+    </div>
     <button type="button" class="btn volver">Volver</button>
   </section>
 
   <section id="rest" hidden>
     <p class="sub">Elige el tipo de comida</p>
     <div class="stack" id="tipos"></div>
-    <button type="button" class="btn grande sep" id="btnRestAlea">Aleatorio</button>
     <button type="button" class="btn volver">Volver</button>
   </section>
 
   <section id="lista" hidden>
     <h2 class="cat-titulo" id="listaTitulo"></h2>
-    <button type="button" class="btn centro" id="btnListaAlea" hidden style="margin-bottom:14px">Aleatorio</button>
     <div class="stack" id="items"></div>
     <button type="button" class="btn volver">Volver</button>
   </section>
@@ -312,6 +320,7 @@ function dist(l){ return km(miPos[0],miPos[1],l[2],l[3]); }
 var KEY="planes-madrid-v1", DATOS={};
 try{ DATOS=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ DATOS={}; }
 function guardar(){ try{ localStorage.setItem(KEY,JSON.stringify(DATOS)); }catch(e){} }
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 function valoracion(k,onChange){
   var box=document.createElement("div"); box.className="valo";
   var lab=document.createElement("label"); lab.textContent="Tu valoración"; box.appendChild(lab);
@@ -327,15 +336,17 @@ function valoracion(k,onChange){
       b.addEventListener("click",function(){
         DATOS[k]=DATOS[k]||{};
         DATOS[k].e=(DATOS[k].e===n)?0:n;
-        guardar(); pintar(); if(onChange) onChange();
+        guardar(); pintar(); aviso();
       });
       btns.push(b); fila.appendChild(b);
     })(i);
   }
   var ta=document.createElement("textarea"); ta.placeholder="Añade un comentario…"; ta.setAttribute("aria-label","Comentario");
   ta.value=(DATOS[k]&&DATOS[k].c)||"";
-  ta.addEventListener("input",function(){ DATOS[k]=DATOS[k]||{}; DATOS[k].c=ta.value; guardar(); });
+  ta.addEventListener("input",function(){ DATOS[k]=DATOS[k]||{}; DATOS[k].c=ta.value; guardar(); aviso(); });
   box.appendChild(ta);
+  var ok=document.createElement("p"); ok.className="guardado"; box.appendChild(ok);
+  function aviso(){ ok.textContent="Guardado ✓"; }
   pintar();
   return box;
 }
@@ -411,7 +422,7 @@ var TIPOS=[
 ];
 
 /* ---------- Navegación ---------- */
-var hist=["inicio"], VISTAS=["inicio","elegir","rest","lista","alea"];
+var hist=["inicio"], VISTAS=["inicio","elegir","aleaTipo","rest","lista","alea"];
 function ver(n){ VISTAS.forEach(function(id){ $("#"+id).hidden=(id!==n); }); window.scrollTo(0,0); }
 function ir(n){ hist.push(n); ver(n); }
 function atras(){ if(hist.length>1) hist.pop(); ver(hist[hist.length-1]); }
@@ -420,18 +431,13 @@ document.querySelectorAll(".volver").forEach(function(b){ b.addEventListener("cl
 /* ---------- Lista desplegable ---------- */
 function abrirLista(titulo,lista,conAlea,pool){
   $("#listaTitulo").textContent=titulo;
-  var ba=$("#btnListaAlea"); ba.hidden=!conAlea;
-  ba.onclick=function(){ aleatorio(pool,"c"); };
   var cont=$("#items"); cont.innerHTML="";
   lista.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre,"es",{sensitivity:"base"}); }).forEach(function(e){
     var k=limpio(e.nombre);
     var it=document.createElement("div"); it.className="item";
     var b=document.createElement("button"); b.type="button"; b.className="btn"; b.setAttribute("aria-expanded","false");
     var nm=document.createElement("span"); nm.textContent=e.nombre;
-    var badge=document.createElement("span"); badge.className="badge";
-    function marca(){ var d=DATOS[k]; badge.textContent=(d&&d.e)?"★ "+d.e:""; }
-    marca();
-    b.appendChild(nm); b.appendChild(badge);
+    b.appendChild(nm);
     var panel=document.createElement("div"); panel.className="panel"; panel.hidden=true;
     b.addEventListener("click",function(){
       var abrir=panel.hidden;
@@ -439,7 +445,7 @@ function abrirLista(titulo,lista,conAlea,pool){
         o.classList.remove("abierto"); o.querySelector(".panel").hidden=true; o.firstChild.setAttribute("aria-expanded","false");
       });
       if(abrir){
-        if(!panel.firstChild){ panel.appendChild(valoracion(k,marca)); agregarDireccion(panel,e.nombre); }
+        if(!panel.firstChild){ panel.appendChild(valoracion(k)); agregarDireccion(panel,e.nombre); }
         panel.hidden=false; it.classList.add("abierto"); b.setAttribute("aria-expanded","true");
         it.scrollIntoView({block:"nearest",behavior:"smooth"});
       }
@@ -481,8 +487,10 @@ TIPOS.forEach(function(t){
 });
 $("#btnEncuentra").addEventListener("click",function(){ ir("elegir"); });
 $("#btnRest").addEventListener("click",function(){ ir("rest"); });
-$("#btnCaf").addEventListener("click",function(){ abrirLista("Cafeterías",POOL_C,true,POOL_C); });
-$("#btnRestAlea").addEventListener("click",function(){ aleatorio(POOL_R,"r"); });
+$("#btnCaf").addEventListener("click",function(){ abrirLista("Cafeterías",POOL_C); });
+$("#btnAlea").addEventListener("click",function(){ ir("aleaTipo"); });
+$("#btnARest").addEventListener("click",function(){ aleatorio(POOL_R,"r"); });
+$("#btnACaf").addEventListener("click",function(){ aleatorio(POOL_C,"c"); });
 </script>
 </body>
 </html>
