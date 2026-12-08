@@ -3,501 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#848587">
-<title>Planes por Madrid</title>
-<link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Enmarca</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Enmarca">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="apple-touch-icon.png">
 <style>
-:root{
-  color-scheme:dark;
-  --frost:#848587;   /* PANTONE 17-0000 TCX Frost Gray (aprox.) */
-  --raven:#413E3D;   /* PANTONE 19-0000 TCX Raven (aprox.) */
-  --raven-h:#56524f;
-  --white:#ffffff;
-  --body:"Science Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-*,*::before,*::after{box-sizing:inherit}
-[hidden]{display:none !important}
-html,body{margin:0;min-height:100%;background:var(--frost);color:var(--white);font-family:var(--body)}
-main{max-width:560px;margin:0 auto;padding:48px 20px 56px;text-align:center}
-h1{font-size:clamp(2.3rem,10vw,3.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 28px}
-#inicio{min-height:45vh;display:flex;flex-direction:column;justify-content:center}
-.sub{margin:0 0 22px;font-size:1.1rem;font-weight:500}
-.cat-titulo{font-size:1.6rem;font-weight:800;margin:0 0 20px}
-.stack{display:flex;flex-direction:column;gap:12px}
-.btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;font-weight:700;font-size:1.15rem;
-  color:var(--white);background:var(--raven);border:2px solid var(--white);border-radius:16px;padding:17px 18px;cursor:pointer;
-  text-align:left;transition:background .15s,transform .1s}
-.btn:hover{background:var(--raven-h)}
-.btn:active{transform:scale(.985)}
-.btn.centro{justify-content:center;text-align:center}
-.grande{font-size:1.4rem;padding:22px 18px;justify-content:center;text-align:center}
-.sep{margin-top:22px}
-.volver{margin-top:26px;justify-content:center;text-align:center}
-.badge{font-size:.95rem;font-weight:700;white-space:nowrap}
-button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--white);outline-offset:3px}
-.item.abierto .btn{border-bottom-left-radius:0;border-bottom-right-radius:0;background:var(--raven-h)}
-.panel{border:2px solid var(--white);border-top:0;border-radius:0 0 16px 16px;padding:18px 16px 20px;background:var(--raven)}
-.valo{text-align:center;margin-bottom:6px}
-.valo label{display:block;font-size:.9rem;margin-bottom:4px}
-.stars{display:flex;justify-content:center;gap:2px;margin-bottom:10px}
-.stars button{background:none;border:0;color:var(--white);font-size:2rem;line-height:1;padding:2px 6px;cursor:pointer}
-.valo textarea{width:100%;min-height:72px;background:#2f2c2b;color:var(--white);border:1px solid rgba(255,255,255,.7);
-  border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;resize:vertical}
-.valo textarea::placeholder{color:rgba(255,255,255,.7)}
-.dir{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3);width:100%}
-.dir select{font:inherit;font-size:1rem;padding:9px 12px;border-radius:12px;border:2px solid var(--white);background:var(--raven);color:var(--white);max-width:100%;margin-bottom:12px}
-.maps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.maps a{display:inline-block;text-decoration:none;color:var(--white);background:var(--raven);border:2px solid var(--white);
-  border-radius:12px;padding:11px 20px;font-weight:700;font-size:1rem}
-.maps a:hover{background:var(--raven-h)}
-.resultado{min-height:170px;padding:26px 18px;border:2px solid var(--white);border-radius:20px;background:var(--raven);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.nombre{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1.1;margin:0;overflow-wrap:anywhere}
-.tipo{display:inline-block;border:1px solid var(--white);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:500}
-.otra{margin-top:14px;width:auto;padding:12px 24px;justify-content:center}
-.pop{animation:pop .25s ease-out}
-@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.pop{animation:none}.btn{transition:none}}
-html,body{font-weight:400}
-h1{font-weight:800;font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.05;letter-spacing:-.01em;margin-bottom:28px}
-.sub{font-size:1.1rem;line-height:1.4;font-weight:500}
-.cat-titulo{font-size:1.6rem;font-weight:800;line-height:1.2}
-.btn{justify-content:center;text-align:center;gap:10px;font-weight:700;font-size:1.15rem;line-height:1.25;padding:17px 14px;overflow-wrap:anywhere}
-.grande{font-size:1.4rem;padding:22px 14px}
-.badge{font-weight:700;font-size:.95rem}
-.stars button{font-family:system-ui,sans-serif}
-.valo label{font-size:.95rem;line-height:1.3}
-.valo textarea{font-family:var(--body);font-size:1rem;line-height:1.4}
-.dir select{font-family:var(--body);font-size:1rem}
-.maps a{font-weight:700;font-size:1rem;padding:11px 20px}
-.nombre{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;line-height:1.1}
-.tipo{font-size:.95rem;line-height:1.3;font-weight:500}
-.otra{font-size:1rem}
-.guardado{margin:6px 0 0;font-size:.85rem;min-height:1.2em}
-main{padding-bottom:120px}
-#barra{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));
-  background:var(--frost);border-top:1px solid rgba(255,255,255,.35)}
-#barra .btn{max-width:520px;margin:0 auto}
-.seg{display:flex;border:2px solid var(--white);border-radius:16px;overflow:hidden;margin-bottom:18px}
-.seg button{flex:1;font:inherit;font-weight:700;font-size:1.05rem;color:var(--white);background:var(--raven);border:0;padding:14px 8px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--white);color:var(--raven)}
-.resultado{margin-bottom:0}
+:root{--bg:#f6f1ea;--card:#fff;--soft:#faf6f0;--text:#17171b;--muted:#7a747c;--line:#e8e0d5;--accent:#ff5c39;--accent-t:#fff;--tint:#ffe9e3;--shadow:0 1px 2px rgba(23,23,27,.05),0 10px 28px rgba(23,23,27,.07);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f12;--card:#1a1a1f;--soft:#121216;--text:#f5f2ec;--muted:#9a97a0;--line:#2c2c34;--accent:#ff7455;--accent-t:#1b0a05;--tint:#33201b;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f12;--card:#1a1a1f;--soft:#121216;--text:#f5f2ec;--muted:#9a97a0;--line:#2c2c34;--accent:#ff7455;--accent-t:#1b0a05;--tint:#33201b;--shadow:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1.hero{font-size:clamp(46px,15vw,66px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:34px 0 10px}
+h1.hero span{color:var(--accent)}
+.tag{font-size:17px;color:var(--muted);margin:0 0 30px;max-width:22em}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+h2{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+.tile{display:flex;align-items:center;gap:16px;width:100%;padding:20px;margin-bottom:14px;border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--text);box-shadow:var(--shadow);text-align:left;font:inherit;cursor:pointer;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.ico{width:60px;height:60px;border-radius:19px;background:var(--tint);color:var(--accent);display:grid;place-items:center;flex:none}
+.tx b{display:block;font-size:20px;font-weight:750;letter-spacing:-.02em}
+.tx small{color:var(--muted);font-size:14px}
+.chev{margin-left:auto;font-size:30px;line-height:1;color:var(--muted)}
+.tile.pri{background:var(--accent);border-color:transparent;color:var(--accent-t)}
+.tile.pri .ico{background:rgba(255,255,255,.24);color:inherit}
+.tile.pri small,.tile.pri .chev{color:inherit;opacity:.85}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile.sq{flex-direction:column;justify-content:center;gap:12px;padding:24px 6px;margin:0;text-align:center}
+.tile.sq .tx b{font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+input[type=number]{width:100%;padding:11px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--text);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{display:block;width:100%;padding:17px;border:0;border-radius:20px;background:var(--accent);color:var(--accent-t);font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(255,92,57,.3);transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;box-shadow:none}
+.dlbar{position:sticky;bottom:0;z-index:10;margin:0 -16px;padding:14px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 65%,transparent)}
+.back{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;color:var(--text);font-size:14px;font-weight:600;margin-bottom:8px;cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw button.on{box-shadow:0 0 0 3px var(--accent)}
+input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:12px;background:none;padding:2px}
+.slot{display:flex;align-items:center;gap:12px;width:100%;padding:10px;margin-bottom:8px;border:1.5px dashed var(--line);border-radius:16px;background:var(--soft);color:var(--text);font-size:15px;font-weight:550;cursor:pointer;text-align:left}
+.slot img{width:46px;height:46px;object-fit:cover;border-radius:10px}
+.slot i{width:46px;height:46px;border-radius:10px;background:var(--tint);display:grid;place-items:center;font-style:normal;font-size:22px;color:var(--accent)}
+#stage{background:var(--soft);border-radius:18px;padding:14px;text-align:center;min-height:120px;display:flex;align-items:center;justify-content:center}
+canvas{max-width:100%;max-height:70vh;height:auto;border-radius:4px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+canvas.pan{touch-action:none;cursor:grab}
+#empty{color:var(--muted);font-size:14px}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+[hidden]{display:none!important}
+.prev{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:8;padding:10px}
+.prev canvas{max-height:42vh}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-t);border-color:transparent}
+.rainbow{position:relative;display:block;width:38px;height:38px;margin:0;border-radius:50%;background:conic-gradient(#ff3b30,#ffcc00,#34c759,#00c7be,#007aff,#af52de,#ff3b30);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.rainbow::after{content:"";display:none;position:absolute;inset:10px;border-radius:50%;background:var(--c,#fff);border:2px solid var(--card)}
+.rainbow.on{box-shadow:0 0 0 3px var(--accent)}
+.rainbow.on::after{display:block}
+.rainbow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-  <h1>Planes por Madrid</h1>
 
-  <section id="inicio">
-    <button type="button" class="btn grande" id="btnEncuentra">Encuentra un sitio</button>
-  </section>
+<section id="home">
+  <h1 class="hero">Enmarca<span>.</span></h1>
+  <p class="tag">Marcos y collages para tus fotos, listos para compartir.</p>
+  <button class="tile pri" data-go="ind"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5"/><rect x="7.5" y="7.5" width="9" height="9" rx="1.5"/></svg></span><span class="tx"><b>Individual</b><small>Una foto con marco</small></span><span class="chev">›</span></button>
+  <button class="tile" data-go="collage"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></span><span class="tx"><b>Collage</b><small>Historias con 1, 2 o 3 fotos</small></span><span class="chev">›</span></button>
+</section>
 
-  <section id="elegir" hidden>
-    <h2 class="cat-titulo">¿Qué buscas?</h2>
-    <div class="stack">
-      <button type="button" class="btn" id="btnRest">Restaurantes</button>
-      <button type="button" class="btn" id="btnCaf">Cafeterías</button>
+<section id="collage" hidden>
+  <button class="back" data-go="home">‹ Inicio</button>
+  <h2>Collage</h2>
+  <p class="sub">Formato historia de Instagram (1080 × 1920 px).</p>
+  <div class="grid3">
+    <button class="tile sq" data-go="s1"><span class="ico"><svg width="30" height="44" viewBox="0 0 30 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="41" rx="6"/><rect x="6" y="16" width="18" height="12" rx="2" fill="currentColor" stroke="none" opacity=".9"/></svg></span><span class="tx"><b>1 foto</b></span></button>
+    <button class="tile sq" data-go="s2"><span class="ico"><svg width="30" height="44" viewBox="0 0 30 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="41" rx="6"/><rect x="6" y="9" width="18" height="10" rx="2" fill="currentColor" stroke="none" opacity=".9"/><rect x="6" y="25" width="18" height="10" rx="2" fill="currentColor" stroke="none" opacity=".9"/></svg></span><span class="tx"><b>2 fotos</b></span></button>
+    <button class="tile sq" data-go="s3"><span class="ico"><svg width="30" height="44" viewBox="0 0 30 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="41" rx="6"/><rect x="6" y="7" width="18" height="8" rx="2" fill="currentColor" stroke="none" opacity=".9"/><rect x="6" y="18" width="18" height="8" rx="2" fill="currentColor" stroke="none" opacity=".9"/><rect x="6" y="29" width="18" height="8" rx="2" fill="currentColor" stroke="none" opacity=".9"/></svg></span><span class="tx"><b>3 fotos</b></span></button>
+  </div>
+</section>
+
+<section id="editor" hidden>
+  <button class="back" id="back">‹ Atrás</button>
+  <h2 id="title"></h2>
+  <p class="sub" id="desc"></p>
+
+  <div class="card prev"><div id="stage"><span id="empty">Aquí verás la vista previa</span><canvas id="cv" hidden></canvas></div></div>
+
+  <div class="card">
+    <div id="slots"></div>
+    <div id="zoombox" hidden><label for="zoom">Zoom<span id="zn"></span>: <b id="zv">1.0</b>×</label><input type="range" id="zoom" min="1" max="4" step="0.05" value="1"><p class="hint">Arrastra la foto sobre la vista previa para encuadrarla. Pellizca con dos dedos para ampliar.</p></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+
+  <div class="card">
+    <label>Proporción</label>
+    <div class="chips" id="chips"></div>
+    <label for="mm" style="margin-top:18px">Anchura del marco: <b id="mmv"></b> mm</label>
+    <div class="row">
+      <input type="range" id="mmr" min="0" max="40" step="0.5">
+      <input type="number" id="mm" min="0" step="0.5" inputmode="decimal" style="max-width:90px">
     </div>
-    <button type="button" class="btn grande sep" id="btnAlea">Aleatorio</button>
-  </section>
+    <div id="gapbox" hidden><label for="gap" style="margin-top:18px">Separación entre las dos fotos: <b id="gapv"></b> mm</label><div class="row"><input type="range" id="gapr" min="0" max="60" step="0.5" value="5"><input type="number" id="gap" min="0" max="60" step="0.5" value="5" inputmode="decimal" style="max-width:90px"></div></div>
+    <label style="margin-top:18px">Color del marco</label>
+    <div class="sw" id="sw"></div>
+  </div>
 
-  <section id="rest" hidden>
-    <h2 class="cat-titulo">Tipo de comida</h2>
-    <div class="stack" id="tipos"></div>
-  </section>
+  <div class="dlbar"><button class="btn" id="dl" disabled>Descargar JPEG</button></div>
+  <p class="hint">En el móvil, al descargar elige «Guardar imagen» o «Guardar en Fotos» para añadirla a la galería.</p>
+  <p class="hint" id="msg" role="status"></p>
+</section>
 
-  <section id="lista" hidden>
-    <h2 class="cat-titulo" id="listaTitulo"></h2>
-    <div class="stack" id="items"></div>
-  </section>
-
-  <section id="alea" hidden>
-    <h2 class="cat-titulo">Aleatorio</h2>
-    <div class="seg" role="group" aria-label="Tipo de sitio">
-      <button type="button" id="segR" aria-pressed="true">Restaurantes</button>
-      <button type="button" id="segC" aria-pressed="false">Cafeterías</button>
-    </div>
-    <div class="resultado" id="res" aria-live="polite"></div>
-    <button type="button" class="btn grande sep" id="btnOtra">Otra opción</button>
-  </section>
 </main>
-<nav id="barra" hidden><button type="button" class="btn" id="btnVolver">Volver</button></nav>
 <script>
-var R = {
-  "Mexicano": ["Tiki Taco","Bakan Madrid","Tacos La Ventiocho","La Once Mil","Julieta Lemon","La Diavla","Regañadientes","Insurgente"],
-  "Japonés": ["La Monarracha","Kuikku","Sushi Bar Padre Damián","Akiro","Ponja"],
-  "Chino y noodles": [["Biang Biang Bar","noodles"],["Jin Yun Shao Bing","panes rellenos"],"Katsu Chino"],
-  "Tailandés y asiático": [["Casa Pei","tailandés"],"Baovan","Bambao","Yoppo Club"],
-  "Italiano": [["Naked & Sated","pasta"],["Pummarola (pizza)","en Pozuelo"],"Not From Italy (pizza)","Mo de Movimiento","NAP (pizza)","Circo Popolare","L’Antica Trattoria","Taberna Nonetta","Borbotta","Trattoria de Alfredo",["Focacciamo","focaccias"],"Mandarosso","Sardo Madrid",["Manifesto 13","italiana con toque peruano"],"Pomo","Trattoria Pulcinella"],
-  "Hamburguesas y bocadillos": ["Pacífico Madrid",["La Prensa","smash burgers"],["Galgo","smash burgers"],"Manteca Burger","Burger Jazz","Antonias",["Alright","americana y BBQ"],"Apetito House","San Guchito","Bocátame Madrid","Chez Pepito","Perris","Nolita"],
-  "Carnes y brasas": ["Charrúa",["Cilindro","unos 30 € por persona"],["La Vaquería","Collado Villalba"],"Tramo"],
-  "Pescados y mariscos": ["El Doble","El Virrey","Ultramarinos Marín","Fishers Madrid",["Paco Meralgo","en Barcelona"]],
-  "Ensaladas y ligero": ["Greta Salad Bar","Olea","Auakate"],
-  "Internacional y fusión": [["Llama Inn","peruana"],["Fattush","libanesa"],["TonTon","restaurante y bar de vinos"],"Farah","Persimmons","Tribeca Bistro","Fluid","Araia","Casa Victoria","Casa Canito","El Buen"],
-  "Tapas y cocina tradicional": ["Casa Dani","Gran Café Santander","Juana la Loca","Celso y Manolo","Macareno","Josefita","Makkila","Treze Bar","Neotaberna Miguelín","Las Bridas desde 1972","La López","La Tasca Suprema","El Economato","Casa Vito","Bar Serranito","Tasquita de los Ochoa","Taberna Martha",["Obrera","Madrid Río"],"Bar Trafalgar","Cotorrita","Croqueta y Botellín","Hermanos Vinagre","Barrutia y el 9","Casa Bucho","Abrelatas","Nato","Bar Cóctel","La Capa","La Esperanza","Casa Gerardo","Cuenllas","House Gildas","Bocado Madrid","Corchito","Velarde 13","Tasca Barea","Taberna de la Daniela Bernabéu"],
-  "Vinos, vermut y aperitivo": ["Gota","Casa Badia",["Propaganda","Jorge Juan"],"Caiño","Gastón Wine Bar","Casa Neutrale",["Casa Camacho","vermut"],["Casa Botella","plan de cita"],"Querido Martínez","CanViu","Malamente","Varro","Tempranillo","Masa Vins",["Azumbre","vinos, embutidos y quesos"],["Bar Frecuencia","vinos, cócteles y DJ"],["La Estrella","cócteles"],["Ancho Madrid","Chamberí"],"Caja de Cerillas","Mantecón"],
-  "Cena especial": ["Fismuler","Torcuato","Los 33","Norah","Nube Madrid","Aredna","Nacha","Her","Hilo"]
+(function(){
+var $=function(i){return document.getElementById(i)};
+var MODES={
+ ind:{n:1,t:'Individual',d:'Elige la proporción, el marco y el color.',mm:10,max:100,back:'home'},
+ s1:{n:1,t:'Historia · 1 foto',d:'Una foto en tu historia. Arrastra y pellizca la foto para encuadrarla.',mm:5,max:40,back:'collage'},
+ s2:{n:2,t:'Historia · 2 fotos',d:'Dos fotos, una sobre otra. Arrastra y pellizca para encuadrar.',mm:5,max:40,back:'collage'},
+ s3:{n:3,t:'Historia · 3 fotos',d:'Tres fotos, una sobre otra. Arrastra y pellizca para encuadrar.',mm:15.5,max:40,back:'collage'}
 };
-var C = {
-  "Ya probada": ["Pava","Hola Coffee","Pai",["Casa Neutrale","desayuno"],["Clima Cafecito","buen café, el resto sin más"]],
-  "Cafetería": ["Dosis","La Papa",["Gosto Café","brunch"],"Casa Batata","The Little Big Café","Unfltrd Coffee","La Bicicleta Café","Cofi","Faraday","En Bruto","3 Nice and Tasty","East Cream","Churrería Manosanta","El Gordito","Cafeteando","Alma Nomad Fábrica","Baba","Bistró","Pan y Pepinillos",["Norah","brunch y café de especialidad"],"Greta Salad Bar","Naked & Sated","Gran Café Santander","La Cabra","DOT","Utopico","Maria Peperina"],
-  "Heladería": [["Lolli Gelato","helados y postres"]]
-};
+var mode=null,imgs=[],pend=0,color='#ffffff',dlApi=null,rects=[],sel=0,ratio='orig',lscale=1;
+var cv=$('cv'),ctx=cv.getContext('2d');
+var screens=['home','collage','editor'];
+function show(id){screens.forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
 
-
-var DIRS={
-  "NAP":[["Lavapiés","C. del Ave María, 19, 28012 Madrid",40.4108,-3.7006],["Malasaña","C. de San Bernardo, 51, 28015 Madrid",40.4255,-3.7075],["Chueca","C. de Víctor Hugo, 5, 28004 Madrid",40.4202,-3.6982],["Chamberí","C. del Cardenal Cisneros, 38, 28010 Madrid",40.4320,-3.7021],["Goya","C. del General Díaz Porlier, 1, 28001 Madrid",40.4242,-3.6774],["Usera","C. de Antonio López, 237, 28041 Madrid",40.3802,-3.6952]],
-  "Pummarola":[["Pozuelo de Alarcón","Av. de Europa, 17, 28224 Pozuelo de Alarcón",40.4409,-3.7887]],
-  "Not From Italy":[["Chamberí (Nuevos Ministerios)","C. de Ponzano, 90, 28003 Madrid",40.4454,-3.6986],["Centro (Malasaña)","Corredera Alta de San Pablo, 33, 28004 Madrid",40.4265,-3.7019]],
-  "Mo de Movimiento":[["Chamberí","C. de Espronceda, 34, 28003 Madrid",40.4403,-3.6950]],
-  "Circo Popolare":[["Castellana","Paseo de la Castellana, 89, 28020 Madrid",40.4502,-3.6931]],
-  "Gota":[["Centro","C. de Prim, 5, 28004 Madrid",40.4220,-3.6944]],
-  "Caiño":[["Retiro","C. de Ibiza, 35, 28009 Madrid",40.4184,-3.6740]],
-  "Gastón Wine Bar":[["Salamanca","C. de Lagasca, 11, 28001 Madrid",40.4221,-3.6859]],
-  "Casa Camacho":[["Malasaña","C. de San Andrés, 4, 28004 Madrid",40.4256,-3.7038]],
-  "Casa Botella":[["Malasaña","C. de Jesús del Valle, 31, 28004 Madrid",40.4251,-3.7033]],
-  "Malamente":[["Retiro","C. de Ibiza, 28, 28009 Madrid",40.4180,-3.6752]],
-  "Tempranillo":[["La Latina","C. de la Cava Baja, 38, 28005 Madrid",40.4120,-3.7101]],
-  "Bar Frecuencia":[["Salamanca","C. de Lagasca, 103, 28006 Madrid",40.4342,-3.6847]],
-  "La Estrella":[["Centro","C. de la Estrella, 3, 28004 Madrid",40.4219,-3.7061]],
-  "Propaganda":[["Jorge Juan","C. de Jorge Juan, 21, 28001 Madrid",40.4240,-3.6848]],
-  "Ancho Madrid":[["Chamberí","C. de García de Paredes, 27, Madrid",40.4369,-3.6989]],
-  "Casa Neutrale":[["Chamberí (Santísima Trinidad)","C. de la Santísima Trinidad, 6, Madrid",40.4354,-3.7004],["Justicia (Amador de los Ríos)","C. de Amador de los Ríos, 1, Madrid",40.4270,-3.6914]],
-  "Masa Vins":[["Chamberí","C. de Trafalgar, 22, Madrid",40.4323,-3.7006]],
-  "Azumbre":[["Chamberí","Paseo de Eduardo Dato, 13, Madrid",40.4332,-3.6941]],
-  "Casa Badia":[["","C. de Fernando el Católico, 6, Madrid",40.4339,-3.7066]],
-  "Caja de Cerillas":[["","C. de Donoso Cortés, 8, Madrid",40.4362,-3.7055]],
-  "Mantecón":[["","C. del Espíritu Santo, 28, Madrid",40.4255,-3.7037]],
-  "DOT":[["","C. de Eugenio Sellés, 6, Madrid",40.3960,-3.6989]],
-  "Pomo":[["","C. de Manuel Fernández y González, 10, Madrid",40.4152,-3.6990]],
-  "Trattoria Pulcinella":[["","C. de Regueros, 7, Madrid",40.4247,-3.6966]],
-  "Taberna de la Daniela Bernabéu":[["","C. de Gutiérrez Solana, 2, Madrid",40.4506,-3.6890]],
-  "Utopico":[["Juan Bravo","C. de Juan Bravo, 27, Madrid",40.4329,-3.6800],["Matbakh (Don Ramón de la Cruz)","C. de Don Ramón de la Cruz, 48, Madrid",40.4287,-3.6779],["Roastery (Teruel)","C. de Teruel, 26, Madrid",40.4513,-3.7013]],
-  "Maria Peperina":[["","C. de Carvajales, 12, Madrid",40.3995,-3.7029]],
-  "CanViu":[["Chamberí","C. de Santa Engracia, 27, Madrid",40.4310,-3.6973]],
-  "Querido Martínez":[["Chamberí","C. de Caracas, 1, Madrid",40.4309,-3.6966]],
-  "Varro":[["Salamanca","C. de Serrano, 93, Madrid",40.4375,-3.6865]],
-  "TonTon":[["Chamberí","C. de Jordán, 7, Madrid",40.4330,-3.7033]],
-  "Juana la Loca":[["La Latina","Pl. de Puerta de Moros, 4, 28005 Madrid",40.4125,-3.7115],["Recoletos","C. de Recoletos, 10, 28001 Madrid",40.4218,-3.6903]],
-  "Tiki Taco":[["San Bernardo","C. de San Bernardo, 12, Madrid",40.4222,-3.7076],["Cascorro","Pl. de Cascorro, 6, Madrid",40.4106,-3.7071]],
-  "Bakan Madrid":[["","Pl. de la Independencia, 5, Madrid",40.4206,-3.6882]],
-  "Tacos La Ventiocho":[["","C. de Eloy Gonzalo, 17, Madrid",40.4345,-3.7013]],
-  "La Once Mil":[["","C. de Fernando VI, 14, Madrid",40.4242,-3.6951]],
-  "Julieta Lemon":[["","C. de García de Paredes, 33, Madrid",40.4368,-3.6986]],
-  "La Diavla":[["","C. de Antonio Acuña, 19, Madrid",40.4214,-3.6788]],
-  "Regañadientes":[["","C. del Almirante, 24, Madrid",40.4224,-3.6931]],
-  "Insurgente":[["","C. de Alonso Cano, 10, Madrid",40.4362,-3.6976]],
-  "La Monarracha":[["Chamberí","C. de Alonso Cano, 53, Madrid",40.4401,-3.6978],["Salamanca","C. del Príncipe de Vergara, 78, Madrid",40.4351,-3.6791]],
-  "Kuikku":[["Villalar","C. de Villalar, 6, Madrid",40.4213,-3.6897],["Campoamor","C. de Campoamor, 3, Madrid",40.4257,-3.6963]],
-  "Sushi Bar Padre Damián":[["99 Sushi Bar","C. del Padre Damián, 23, Madrid",40.4586,-3.6859],["Sibuya Urban Sushi Bar","C. del Padre Damián, 38, Madrid",40.4581,-3.6853]],
-  "Akiro":[["","C. de Hermosilla, 40, Madrid",40.4261,-3.6829]],
-  "Ponja":[["","C. de Santa Teresa, 16, Madrid",40.4252,-3.6952]],
-  "Biang Biang Bar":[["Pelayo (Chueca)","C. de Pelayo, 8, Madrid",40.4221,-3.6989],["Vallehermoso","C. de Vallehermoso, 36, Madrid",40.4341,-3.7082]],
-  "Jin Yun Shao Bing":[["","C. de Nicolás Sánchez, 59, Madrid",40.3838,-3.7059]],
-  "Katsu Chino":[["Malasaña","C. de la Luna, 22, Madrid",40.4225,-3.7062],["Castellana","C. de San Germán, 5, Madrid",40.4560,-3.6929]],
-  "Casa Pei":[["","C. de Espronceda, 34, Madrid",40.4404,-3.6947]],
-  "Baovan":[["","C. de Hartzenbusch, 9, Madrid",40.4305,-3.7021]],
-  "Bambao":[["","C. de Nicolás Sánchez, 54, Madrid",40.3839,-3.7061]],
-  "Yoppo Club":[["","C. de San Andrés, 38, Madrid",40.4283,-3.7032]],
-  "Naked & Sated":[["Maestro Victoria","C. del Maestro Victoria, 5, Madrid",40.4184,-3.7054],["Serrano","C. de Serrano, 110, Madrid",40.4354,-3.6863]],
-  "L’Antica Trattoria":[["","C. del Pensamiento, 25, Madrid",40.4591,-3.6960]],
-  "Taberna Nonetta":[["General Castaños","C. del General Castaños, 15, Madrid",40.4263,-3.6937],["Príncipe de Vergara","C. del Príncipe de Vergara, 285, Madrid",40.4593,-3.6771]],
-  "Trattoria de Alfredo":[["","C. de El Españoleto, 4, Madrid",40.4311,-3.6965]],
-  "Focacciamo":[["San Bernardo","C. de San Bernardo, 29, Madrid",40.4231,-3.7077],["Murillo","C. de Murillo, 8, Madrid",40.4334,-3.7005]],
-  "Mandarosso":[["","C. de Santa Ana, 21, Madrid",40.4095,-3.7088]],
-  "Sardo Madrid":[["","C. de Carranza, 10, Madrid",40.4294,-3.7038]],
-  "Manifesto 13":[["","C. de Hartzenbusch, 12, Madrid",40.4304,-3.7016]],
-  "Pacífico Madrid":[["La Latina","C. de Don Pedro, 6, Madrid",40.4117,-3.7120],["Chueca","C. del Conde de Xiquena, 2, Madrid",40.4221,-3.6941]],
-  "La Prensa":[["","C. de Colón, 3, Madrid",40.4237,-3.7010]],
-  "Manteca Burger":[["","C. del Príncipe de Vergara, 56, Madrid",40.4319,-3.6793]],
-  "Burger Jazz":[["Fomento","C. de Fomento, 37, Madrid",40.4224,-3.7113],["Delicias","Paseo de las Delicias, 129, Madrid",40.3925,-3.6947]],
-  "Antonias":[["","C. de Campoamor, 2, Madrid",40.4255,-3.6962]],
-  "Galgo":[["Espíritu Santo","C. del Espíritu Santo, 40, Madrid",40.4257,-3.7052],["Vallecas","Av. de Pablo Neruda, 89, Madrid",40.3812,-3.6603]],
-  "Alright":[["López de Hoyos","C. de López de Hoyos, 8, Madrid",40.4369,-3.6874],["Fuencarral","C. de Pedro Rico, 41, Madrid",40.4826,-3.7012]],
-  "Apetito House":[["","C. de Fuencarral, 134, Madrid",40.4313,-3.7030]],
-  "San Guchito":[["","C. de Santa Engracia, 36, Madrid",40.4320,-3.6972]],
-  "Bocátame Madrid":[["","C. de Augusto Figueroa, 24, Madrid",40.4219,-3.6976]],
-  "Chez Pepito":[["","C. del Cardenal Cisneros, 66, Madrid",40.4345,-3.7027]],
-  "Perris":[["","C. de San Vicente Ferrer, 38, Madrid",40.4259,-3.7044]],
-  "Nolita":[["","C. de Ponzano, 11, Madrid",40.4379,-3.6995]],
-  "Charrúa":[["","C. del Conde de Xiquena, 4, Madrid",40.4223,-3.6940]],
-  "Cilindro":[["","C. de Don Ramón de la Cruz, 83, Madrid",40.4288,-3.6749]],
-  "La Vaquería":[["","C. Fuente del Álamo, 6, Collado Villalba",40.6447,-3.9932]],
-  "Tramo":[["","C. de Eugenio Salazar, 56, Madrid",40.4482,-3.6754]],
-  "El Doble":[["José Abascal","C. de José Abascal, 16, Madrid",40.4383,-3.6995],["Ponzano","C. de Ponzano, 58, Madrid",40.4415,-3.6990]],
-  "El Virrey":[["","C. de Zurbarán, 8, Madrid",40.4294,-3.6935]],
-  "Ultramarinos Marín":[["","C. de San Andrés, 31, Madrid",40.4285,-3.7035]],
-  "Fishers Madrid":[["","C. de Velázquez, 41, Madrid",40.4267,-3.6842]],
-  "Paco Meralgo":[["Barcelona","Carrer de Muntaner, 171, Barcelona",41.3916,2.1525]],
-  "Greta Salad Bar":[["Recoletos","C. de Recoletos, 11, Madrid",40.4220,-3.6901],["Mejía Lequerica","C. de Mejía Lequerica, 3, Madrid",40.4264,-3.6979]],
-  "Olea":[["","C. del Castillo, 19, Madrid",40.4342,-3.6995]],
-  "Llama Inn":[["","C. del Conde de Xiquena, 2, Madrid",40.4220,-3.6941]],
-  "Fattush":[["Santa Engracia","C. de Santa Engracia, 141, Madrid",40.4433,-3.7025],["Tetuán","C. del Poeta Joan Maragall, 28, Madrid",40.4580,-3.6919]],
-  "Farah":[["","C. de los Mancebos, 2, Madrid",40.4122,-3.7117]],
-  "Persimmons":[["","C. de Bárbara de Braganza, 2, Madrid",40.4236,-3.6939]],
-  "Tribeca Bistro":[["","C. del Marqués del Duero, 5, Madrid",40.4205,-3.6913]],
-  "Torcuato":[["","C. de Serrano, 61, Madrid",40.4322,-3.6870]],
-  "Araia":[["","C. de Murillo, 3, Madrid",40.4334,-3.7007]],
-  "Casa Victoria":[["","C. del Olmo, 20, Madrid",40.4115,-3.7000]],
-  "Casa Canito":[["","C. de Recoletos, 11, Madrid",40.4220,-3.6901]],
-  "El Buen":[["","C. de los Hermanos Bécquer, 5, Madrid",40.4365,-3.6879]],
-  "Casa Dani":[["","C. de Ayala, 28, Madrid",40.4270,-3.6857]],
-  "Gran Café Santander":[["","Pl. de Santa Bárbara, 4, Madrid",40.4277,-3.6963]],
-  "Celso y Manolo":[["","C. de la Libertad, 1, Madrid",40.4203,-3.6975]],
-  "Macareno":[["","C. de San Vicente Ferrer, 44, Madrid",40.4260,-3.7047]],
-  "Josefita":[["","C. de Valverde, 42, Madrid",40.4233,-3.7015]],
-  "Makkila":[["Almagro","C. de Almagro, 22, Madrid",40.4292,-3.6938],["Toledo","C. de Toledo, 64, Madrid",40.4099,-3.7097]],
-  "Treze Bar":[["","C. del General Pardiñas, 34, Madrid",40.4268,-3.6783]],
-  "Neotaberna Miguelín":[["","C. de Santa Engracia, 57, Madrid",40.4337,-3.6985]],
-  "Las Bridas desde 1972":[["","C. de José Abascal, 59, Madrid",40.4383,-3.6926]],
-  "La López":[["","C. de Santa Isabel, 5 (Mercado de Antón Martín), Madrid",40.4117,-3.6987]],
-  "La Tasca Suprema":[["","C. de Argensola, 7, Madrid",40.4251,-3.6952]],
-  "El Economato":[["","C. de Belén, 5, Madrid",40.4243,-3.6968]],
-  "Casa Vito":[["","C. de Juan Bravo, 43, Madrid",40.4327,-3.6769]],
-  "Bar Serranito":[["","C. de Serrano, 226, Madrid",40.4532,-3.6798]],
-  "Tasquita de los Ochoa":[["","P.º de la Castellana, 117, Madrid",40.4571,-3.6907]],
-  "Taberna Martha":[["","C. de Miguel Servet, 15, Madrid",40.4065,-3.7014]],
-  "Obrera":[["","Av. del Manzanares (Madrid Río), Madrid",40.4019,-3.7229]],
-  "Bar Trafalgar":[["","C. de Alburquerque, 14, Madrid",40.4311,-3.7011]],
-  "Cotorrita":[["","C. de Santa Engracia, 33, Madrid",40.4314,-3.6974]],
-  "Hermanos Vinagre":[["Lavapiés","C. de Argumosa, 12, Madrid",40.4080,-3.6992],["Chamberí","C. del Cardenal Cisneros, 26, Madrid",40.4313,-3.7019]],
-  "Barrutia y el 9":[["","C. de Santa Teresa, 9, Madrid",40.4256,-3.6953]],
-  "Casa Bucho":[["","C. de Trafalgar, 22, Madrid",40.4324,-3.7006]],
-  "Nato":[["","C. de Elisa, 1, Madrid",40.3872,-3.7096]],
-  "Bar Cóctel":[["","C. de Canillas, 6, Madrid",40.4402,-3.6778]],
-  "La Capa":[["","C. de Condes de Barcelona, 8, Madrid",40.3955,-3.7144]],
-  "La Esperanza":[["","C. de la Torrecilla del Leal, 3, Madrid",40.4115,-3.6994]],
-  "Casa Gerardo":[["","C. de Calatrava, 21, Madrid",40.4092,-3.7119]],
-  "Cuenllas":[["","C. de Ferraz, 5, Madrid",40.4257,-3.7171]],
-  "Bocado Madrid":[["","C. de Santa Teresa, 1, Madrid",40.4263,-3.6963]],
-  "Corchito":[["","C. del Salitre, 2, Madrid",40.4102,-3.6977]],
-  "Velarde 13":[["","C. de Velarde, 13, Madrid",40.4268,-3.7032]],
-  "Tasca Barea":[["","C. de Rodas, 2, Madrid",40.4088,-3.7054]],
-  "Fismuler":[["","C. de Sagasta, 29, Madrid",40.4282,-3.6974]],
-  "Los 33":[["","Pl. de las Salesas, 9, Madrid",40.4238,-3.6948]],
-  "Norah":[["","C. del General Pardiñas, 15, Madrid",40.4254,-3.6788]],
-  "Nube Madrid":[["","C. de los Madrazo, 12, Madrid",40.4175,-3.6976]],
-  "Aredna":[["","C. de Barceló, 5, Madrid",40.4266,-3.7007]],
-  "Nacha":[["","C. del Conde Duque, 32, Madrid",40.4280,-3.7100]],
-  "Her":[["","C. de Hermosilla, 4, Madrid",40.4264,-3.6888]],
-  "Lolli Gelato":[["","C. de Palafox, 16, Madrid",40.4318,-3.7014]],
-  "Pava":[["Usera","C. de San Graciano, 3, Madrid",40.3929,-3.7028],["Puerta del Ángel","C. de Doña Urraca, 16, Madrid",40.4131,-3.7257]],
-  "Hola Coffee":[["Fourquet","C. del Dr. Fourquet, 33, Madrid",40.4070,-3.6991],["Lagasca","C. de Lagasca, 42, Madrid",40.4250,-3.6853]],
-  "Pai":[["","C. de la Inmaculada Concepción, 29, Madrid",40.3921,-3.7123]],
-  "Clima Cafecito":[["","C. de Alonso Cano, 51, Madrid",40.4399,-3.6979]],
-  "Dosis":[["","C. de Gonzalo de Córdoba, 3, Madrid",40.4323,-3.7033]],
-  "La Papa":[["Barquillo","C. del Barquillo, 20, Madrid",40.4218,-3.6956],["Studio (Trafalgar)","C. de Trafalgar, 22, Madrid",40.4322,-3.7005]],
-  "Gosto Café":[["León","C. del León, 30, Madrid",40.4129,-3.6994],["La Palma","C. de la Palma, 47, Madrid",40.4264,-3.7056]],
-  "Casa Batata":[["","C. de Echegaray, 9, Madrid",40.4157,-3.6995]],
-  "The Little Big Café":[["Moncloa","C. de Fernández de los Ríos, 61, Madrid",40.4352,-3.7127],["Chamberí","C. de Fernández de los Ríos, 14, Madrid",40.4351,-3.7059]],
-  "Unfltrd Coffee":[["","C. de Amaniel, 36, Madrid",40.4282,-3.7095]],
-  "La Bicicleta Café":[["","Pl. de San Ildefonso, 9, Madrid",40.4238,-3.7022]],
-  "Cofi":[["Acuerdo","C. del Acuerdo, 36, Madrid",40.4293,-3.7077],["Rodríguez San Pedro","C. de Rodríguez San Pedro, 2, Madrid",40.4316,-3.7056]],
-  "Faraday":[["","C. de San Lucas, 9, Madrid",40.4238,-3.6963]],
-  "En Bruto":[["San Lucas","C. de San Lucas, 13, Madrid",40.4237,-3.6960],["Malasaña","Pl. de Carlos Cambronero, Madrid",40.4232,-3.7042]],
-  "East Cream":[["Almirante","C. del Almirante, 10, Madrid",40.4224,-3.6945],["Hermosilla","C. de Hermosilla, 38, Madrid",40.4262,-3.6831]],
-  "Churrería Manosanta":[["","C. de Hermosilla, 97, Madrid",40.4260,-3.6751]],
-  "El Gordito":[["Palma","C. de la Palma, 41, Madrid",40.4264,-3.7051],["Cascorro","Pl. de Cascorro, 17, Madrid",40.4104,-3.7075]],
-  "Cafeteando":[["","Pl. de Olavide, 10, Madrid",40.4332,-3.7006]],
-  "Alma Nomad Fábrica":[["","C. de los Urquiza, 17, Madrid",40.4330,-3.6454]],
-  "Baba":[["","C. del Conde de Romanones, 5, Madrid",40.4135,-3.7046]],
-  "Bistró":[["","C. de Fernández de los Ríos, 14, Madrid",40.4351,-3.7059]],
-  "Pan y Pepinillos":[["","C. de El Escorial, 2, Madrid",40.4238,-3.7027]],
-  "La Cabra":[["","C. de las Infantas, 25, Madrid",40.4202,-3.6977]],
-  "Borbotta":[["Barcelona","Carrer del Sabateret, 4, Barcelona",41.3858,2.1823]],
-  "Fluid":[["","C. del Conde Duque, 14, Madrid",40.4264,-3.7111]],
-};
-
-var $=function(s){ return document.querySelector(s); };
-var miPos=null, ubicEstado=0;
-function limpio(n){ return n.replace(/\s*\(.*\)\s*$/,""); }
-function km(a,b,c,d){ var r=Math.PI/180, x=(c-a)*r, y=(d-b)*r*Math.cos((a+c)/2*r); return 6371*Math.sqrt(x*x+y*y); }
-function fmt(k){ return k<1 ? (Math.round(k*100)*10)+" m" : k.toFixed(1).replace(".",",")+" km"; }
-function dist(l){ return km(miPos[0],miPos[1],l[2],l[3]); }
-
-/* ---------- Valoraciones (se guardan en este dispositivo) ---------- */
-var KEY="planes-madrid-v1", DATOS={};
-try{ DATOS=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){ DATOS={}; }
-function guardar(){ try{ localStorage.setItem(KEY,JSON.stringify(DATOS)); }catch(e){} }
-try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
-function valoracion(k,onChange){
-  var box=document.createElement("div"); box.className="valo";
-  var lab=document.createElement("label"); lab.textContent="Tu valoración"; box.appendChild(lab);
-  var fila=document.createElement("div"); fila.className="stars"; box.appendChild(fila);
-  var btns=[];
-  function pintar(){
-    var e=(DATOS[k]&&DATOS[k].e)||0;
-    btns.forEach(function(b,i){ b.textContent=i<e?"★":"☆"; b.setAttribute("aria-pressed",i<e?"true":"false"); });
-  }
-  for(var i=1;i<=5;i++){
-    (function(n){
-      var b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label",n+(n===1?" estrella":" estrellas"));
-      b.addEventListener("click",function(){
-        DATOS[k]=DATOS[k]||{};
-        DATOS[k].e=(DATOS[k].e===n)?0:n;
-        guardar(); pintar(); aviso();
-      });
-      btns.push(b); fila.appendChild(b);
-    })(i);
-  }
-  var ta=document.createElement("textarea"); ta.placeholder="Añade un comentario…"; ta.setAttribute("aria-label","Comentario");
-  ta.value=(DATOS[k]&&DATOS[k].c)||"";
-  ta.addEventListener("input",function(){ DATOS[k]=DATOS[k]||{}; DATOS[k].c=ta.value; guardar(); aviso(); });
-  box.appendChild(ta);
-  var ok=document.createElement("p"); ok.className="guardado"; box.appendChild(ok);
-  function aviso(){ ok.textContent="Guardado ✓"; }
-  pintar();
-  return box;
-}
-
-/* ---------- Dirección y mapas ---------- */
-function construir(base){
-  var lugares=DIRS[base], lista=lugares?lugares.slice():null;
-  if(lista && miPos) lista.sort(function(p,q){ return dist(p)-dist(q); });
-  var box=document.createElement("div"); box.className="dir";
-  var sel=null;
-  if(lista && lista.length>1){
-    sel=document.createElement("select"); sel.setAttribute("aria-label","Elige el local");
-    lista.forEach(function(l,i){ var o=document.createElement("option"); o.value=i; o.textContent=(l[0]||l[1])+(miPos?" · "+fmt(dist(l)):""); sel.appendChild(o); });
-    box.appendChild(sel);
-  }
-  var maps=document.createElement("div"); maps.className="maps";
-  var g=document.createElement("a"), a=document.createElement("a");
-  [g,a].forEach(function(x){ x.target="_blank"; x.rel="noopener"; maps.appendChild(x); });
-  box.appendChild(maps);
-  function pintar(){
-    var l=lista?lista[sel?sel.value:0]:null, q;
-    if(l){
-      q=encodeURIComponent(base+", "+l[1]);
-      g.href="https://www.google.com/maps/dir/?api=1&destination="+q;
-      a.href="https://maps.apple.com/?daddr="+q+"&dirflg=d";
-    } else {
-      q=encodeURIComponent(base+" Madrid");
-      g.href="https://www.google.com/maps/search/?api=1&query="+q;
-      a.href="https://maps.apple.com/?q="+q;
-    }
-    g.textContent="Google Maps"; a.textContent="Apple Maps";
-  }
-  if(sel) sel.addEventListener("change",pintar);
-  pintar();
-  if(lista && lista.length>1 && !miPos && navigator.geolocation && ubicEstado===0){
-    ubicEstado=1;
-    navigator.geolocation.getCurrentPosition(function(p){
-      miPos=[p.coords.latitude,p.coords.longitude]; ubicEstado=3;
-      if(box.parentNode) box.replaceWith(construir(base));
-    },function(){ ubicEstado=2; },{timeout:10000});
-  }
-  return box;
-}
-function agregarDireccion(cont,nombre){ cont.appendChild(construir(limpio(nombre))); }
-
-/* ---------- Datos ---------- */
-function aplanar(grupos){
-  var out=[];
-  Object.keys(grupos).forEach(function(tipo){
-    grupos[tipo].forEach(function(e){ out.push({nombre:Array.isArray(e)?e[0]:e,tipo:tipo}); });
-  });
-  return out;
-}
-function g1(n){ var o={}; o[n]=R[n]; return aplanar(o); }
-function porNombres(l){ return aplanar(R).filter(function(e){ return l.indexOf(e.nombre)>-1; }); }
-var POOL_R=aplanar(R), POOL_C=aplanar(C);
-POOL_C.forEach(function(e){ if(e.tipo==="Ya probada") e.tipo="Cafetería"; });
-var TIPOS=[
-  ["Hamburguesa", porNombres(["Pacífico Madrid","La Prensa","Galgo","Manteca Burger","Burger Jazz","Antonias","Alright"])],
-  ["Italiano y pizza", g1("Italiano")],
-  ["Tapas", g1("Tapas y cocina tradicional")],
-  ["Vino", g1("Vinos, vermut y aperitivo")],
-  ["Bocadillos", porNombres(["Apetito House","San Guchito","Bocátame Madrid","Focacciamo"])],
-  ["Mexicano", g1("Mexicano")],
-  ["Japonés", g1("Japonés")],
-  ["Chino y noodles", g1("Chino y noodles")],
-  ["Asiático", g1("Tailandés y asiático")],
-  ["Carnes", g1("Carnes y brasas")],
-  ["Pescado y marisco", g1("Pescados y mariscos")],
-  ["Ensaladas", g1("Ensaladas y ligero")],
-  ["Internacional", g1("Internacional y fusión")],
-  ["Cena especial", g1("Cena especial")]
-];
-
-/* ---------- Navegación ---------- */
-var hist=["inicio"], pos=[0], VISTAS=["inicio","elegir","rest","lista","alea"];
-function ver(n,y){
-  VISTAS.forEach(function(id){ $("#"+id).hidden=(id!==n); });
-  $("#barra").hidden=(n==="inicio");
-  window.scrollTo(0,y||0);
-}
-function ir(n){ pos[pos.length-1]=window.scrollY; hist.push(n); pos.push(0); ver(n); }
-function atras(){ if(hist.length>1){ hist.pop(); pos.pop(); } ver(hist[hist.length-1],pos[pos.length-1]); }
-$("#btnVolver").addEventListener("click",atras);
-
-/* ---------- Lista desplegable ---------- */
-function abrirLista(titulo,lista,conAlea,pool){
-  $("#listaTitulo").textContent=titulo;
-  var cont=$("#items"); cont.innerHTML="";
-  lista.slice().sort(function(a,b){ return a.nombre.localeCompare(b.nombre,"es",{sensitivity:"base"}); }).forEach(function(e){
-    var k=limpio(e.nombre);
-    var it=document.createElement("div"); it.className="item";
-    var b=document.createElement("button"); b.type="button"; b.className="btn"; b.setAttribute("aria-expanded","false");
-    var nm=document.createElement("span"); nm.textContent=e.nombre;
-    b.appendChild(nm);
-    var panel=document.createElement("div"); panel.className="panel"; panel.hidden=true;
-    b.addEventListener("click",function(){
-      var abrir=panel.hidden;
-      Array.prototype.forEach.call(cont.children,function(o){
-        o.classList.remove("abierto"); o.querySelector(".panel").hidden=true; o.firstChild.setAttribute("aria-expanded","false");
-      });
-      if(abrir){
-        if(!panel.firstChild){ panel.appendChild(valoracion(k)); agregarDireccion(panel,e.nombre); }
-        panel.hidden=false; it.classList.add("abierto"); b.setAttribute("aria-expanded","true");
-        it.scrollIntoView({block:"nearest",behavior:"smooth"});
-      }
-    });
-    it.appendChild(b); it.appendChild(panel); cont.appendChild(it);
-  });
-  ir("lista");
-}
-
-/* ---------- Aleatorio ---------- */
-var ultimo={}, aleaTipo="r";
-function sortear(lista,clave){
-  var it;
-  do{ it=lista[Math.floor(Math.random()*lista.length)]; }
-  while(lista.length>1 && ultimo[clave]===it.nombre);
-  ultimo[clave]=it.nombre; return it;
-}
-function tarjeta(item){
-  var cont=$("#res"); cont.innerHTML="";
-  var h=document.createElement("p"); h.className="nombre pop"; h.textContent=item.nombre;
-  var t=document.createElement("span"); t.className="tipo"; t.textContent=item.tipo;
-  cont.appendChild(h); cont.appendChild(t);
-  agregarDireccion(cont,item.nombre);
-}
-function sorteoAlea(){ tarjeta(sortear(aleaTipo==="r"?POOL_R:POOL_C,aleaTipo)); }
-function setTipo(t){
-  aleaTipo=t;
-  $("#segR").setAttribute("aria-pressed",t==="r"?"true":"false");
-  $("#segC").setAttribute("aria-pressed",t==="c"?"true":"false");
-  sorteoAlea();
-}
-
-/* ---------- Pantallas ---------- */
-var tipos=$("#tipos");
-TIPOS.forEach(function(t){
-  var b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=t[0];
-  b.addEventListener("click",function(){ abrirLista(t[0],t[1],false); });
-  tipos.appendChild(b);
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-go]');if(!b)return;
+ var g=b.dataset.go;
+ if(g==='home'){history.back();return}
+ if(MODES[g])open(g);else show(g);
+ history.pushState({v:g},'','#'+g);
 });
-$("#btnEncuentra").addEventListener("click",function(){ ir("elegir"); });
-$("#btnRest").addEventListener("click",function(){ ir("rest"); });
-$("#btnCaf").addEventListener("click",function(){ abrirLista("Cafeterías",POOL_C); });
-$("#btnAlea").addEventListener("click",function(){ setTipo("r"); ir("alea"); });
-$("#segR").addEventListener("click",function(){ setTipo("r"); });
-$("#segC").addEventListener("click",function(){ setTipo("c"); });
-$("#btnOtra").addEventListener("click",sorteoAlea);
+$('back').onclick=function(){history.back()};
+history.replaceState({v:'home'},'',location.pathname+location.search);
+window.addEventListener('popstate',function(e){var v=(e.state&&e.state.v)||'home';if(MODES[v])open(v);else show(v)});
+
+var RATIOS={'1:1':1,'4:3':4/3,'16:9':16/9,'9:16':9/16};
+function RV(){return ratio==='orig'?null:RATIOS[ratio]}
+function mmCap(){if(mode!=='ind')return 40;var R=RV();if(!R)return 40;var Q=Math.max(1,1/R);return Math.min(40,Math.floor(150*.4*Math.min(1,1/R)/Q*2)/2)}
+function buildChips(){var box=$('chips');box.innerHTML='';
+ (mode==='ind'?['orig','1:1','4:3','16:9','9:16']:['1:1','4:3','16:9','9:16']).forEach(function(r){
+  var b=document.createElement('button');b.className='chip'+(r===ratio?' on':'');b.textContent=r==='orig'?'Original':r;
+  b.onclick=function(){setRatio(r)};box.appendChild(b)})}
+function setRatio(r){ratio=r;buildChips();modeUI();setMm($('mm').value)}
+function modeUI(){var pan=mode!=='ind'||ratio!=='orig';cv.className=pan?'pan':'';$('zoombox').hidden=!pan;syncZoom()}
+function open(k){
+ mode=k;ratio=k==='ind'?'orig':'16:9';var M=MODES[k];imgs=new Array(M.n).fill(null);
+ $('title').textContent=M.t;$('desc').textContent=M.d;
+ $('gapbox').hidden=k!=='s2';
+ buildSlots();setMm(M.mm,true);setGap(5);
+ var story=k!=='ind';buildChips();sel=0;modeUI();
+ $('empty').hidden=story;cv.hidden=!story;$('dl').disabled=true;$('msg').textContent='';
+ show('editor');draw();
+}
+
+function buildSlots(){
+ var box=$('slots');box.innerHTML='';
+ for(var i=0;i<MODES[mode].n;i++){(function(i){
+  var b=document.createElement('button');b.className='slot';b.id='slot'+i;
+  b.innerHTML='<i>＋</i><span></span>';
+  b.lastChild.textContent=MODES[mode].n>1?'Foto '+(i+1)+': subir':'Subir foto';
+  b.onclick=function(){pend=i;$('file').value='';$('file').click()};
+  box.appendChild(b);
+ })(i)}
+}
+
+$('file').onchange=function(){
+ var f=this.files[0];if(!f)return;var i=pend;
+ var done=function(b,w,h){
+  imgs[i]={b:b,w:w,h:h,ox:.5,oy:.5,z:1};sel=i;syncZoom();
+  var s=$('slot'+i);s.innerHTML='<img alt=""><span></span>';
+  s.firstChild.src=URL.createObjectURL(f);
+  s.lastChild.textContent=(MODES[mode].n>1?'Foto '+(i+1)+' · ':'')+(h>w?'vertical':'horizontal')+' '+w+' × '+h+' · cambiar';
+  if(mode==='ind'){$('empty').hidden=true;cv.hidden=false}
+  $('dl').disabled=imgs.some(function(x){return!x});draw();
+ };
+ var fb=function(){var im=new Image();im.onload=function(){done(im,im.naturalWidth,im.naturalHeight)};
+  im.onerror=function(){$('msg').textContent='No se pudo leer esa imagen.'};im.src=URL.createObjectURL(f)};
+ if(window.createImageBitmap)createImageBitmap(f,{imageOrientation:'from-image'}).then(function(b){done(b,b.width,b.height)}).catch(fb);else fb();
+};
+
+/* marco y color */
+var cols=['#ffffff','#000000','#9a9a9a'];
+var sw=$('sw');
+cols.forEach(function(c){var b=document.createElement('button');b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label',c);b.onclick=function(){setColor(c)};sw.appendChild(b)});
+var rb=document.createElement('label');rb.className='rainbow';rb.setAttribute('aria-label','Más colores');
+var cp=document.createElement('input');cp.type='color';cp.value=color;cp.oninput=function(){setColor(cp.value)};rb.appendChild(cp);sw.appendChild(rb);
+function setColor(c){color=c;cp.value=c;[].forEach.call(sw.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.c===c)});rb.classList.toggle('on',cols.indexOf(c)<0);rb.style.setProperty('--c',c);draw()}
+function setMm(v,silent){var mx=mmCap();v=Math.max(0,Math.min(mx,+v||0));$('mm').max=mx;$('mmr').max=mx;
+ $('mm').value=v;$('mmr').value=v;$('mmv').textContent=v;if(!silent)draw()}
+$('mmr').oninput=function(){setMm(this.value)};
+$('mm').oninput=function(){setMm(this.value)};
+
+function setGap(v){v=Math.max(0,Math.min(60,+v||0));$('gap').value=v;$('gapr').value=v;$('gapv').textContent=v;draw()}
+$('gapr').oninput=function(){setGap(this.value)};
+$('gap').oninput=function(){setGap(this.value)};
+
+/* dibujo */
+function render(c,x,maxLong,cap){
+ var mm=+$('mm').value,main=c===cv,R=RV();
+ if(main)rects=[];
+ function put(t,k,x0,y0,wd,ht){
+  if(t.ph){x.fillStyle='rgba(128,128,128,.3)';x.fillRect(x0,y0,wd,ht);x.fillStyle=color;return}
+  var sc=Math.max(wd/t.w,ht/t.h)*t.z,sw2=wd/sc,sh2=ht/sc;
+  x.drawImage(t.b,(t.w-sw2)*t.ox,(t.h-sh2)*t.oy,sw2,sh2,x0,y0,wd,ht);
+  if(main)rects[k]={x:x0,y:y0,w:wd,h:ht,sc:sc,sw:sw2,sh:sh2};
+ }
+ if(mode==='ind'){
+  var im=imgs[0];if(!im)return;
+  var ph=mm/150,fp,CW,CH;
+  if(!R){fp=ph*Math.max(im.w,im.h);CW=im.w+2*fp;CH=im.h+2*fp}
+  else{var Q=Math.max(1,1/R);ph=Math.min(ph,.4*Math.min(1,1/R)/Q);
+   CW=1/Math.max((1-2*ph*Q)/im.w,(1/R-2*ph*Q)/im.h);CH=CW/R;fp=ph*Q*CW}
+  var s=Math.min(1,maxLong/Math.max(CW,CH),Math.sqrt((cap||16.7e6)/(CW*CH)));
+  c.width=Math.round(CW*s);c.height=Math.round(CH*s);
+  x.setTransform(s,0,0,s,0,0);x.imageSmoothingQuality='high';
+  x.fillStyle=color;x.fillRect(0,0,CW,CH);
+  if(!R)x.drawImage(im.b,fp,fp,im.w,im.h);else put(im,0,fp,fp,CW-2*fp,CH-2*fp);
+  if(main)lscale=s;
+  return;
+ }
+ var W=1080,H=1920,n=MODES[mode].n,m=Math.min(mm*10,400);
+ var K=maxLong>2000&&(cap||16.7e6)>9e6?2:1;
+ c.width=W*K;c.height=H*K;x.setTransform(K,0,0,K,0,0);x.fillStyle=color;x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';
+ if(main)lscale=1;
+ var aw=W-2*m,items=[];
+ for(var i=0;i<n;i++)items.push(imgs[i]||{w:3,h:2,ph:1});
+ var hs=items.map(function(){return aw/R});
+ var sum=hs.reduce(function(a,b){return a+b},0),g=mode==='s2'?Math.min(+$('gap').value*10,600):m,av=H-2*m-(n-1)*g;
+ var s2=Math.min(1,av/sum),tot=sum*s2+(n-1)*g,y=(H-tot)/2;
+ items.forEach(function(t,k){var w=aw*s2,h=hs[k]*s2,xx=(W-w)/2;put(t,k,xx,y,w,h);y+=h+g});
+}
+function draw(){if(mode)render(cv,ctx,1400)}
+
+/* arrastrar para encuadrar */
+var drag=null,pinch=null,ptrs={};
+function pt(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width/lscale,y:(e.clientY-r.top)*cv.height/r.height/lscale}}
+function hit(p){for(var k=0;k<rects.length;k++){var r=rects[k];if(r&&imgs[k]&&p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)return k}return -1}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function syncZoom(){var t=imgs[sel],z=t?t.z:1;$('zoom').value=z;$('zv').textContent=z.toFixed(1);$('zn').textContent=mode&&MODES[mode].n>1?' (foto '+(sel+1)+')':''}
+$('zoom').oninput=function(){var t=imgs[sel];if(!t)return;t.z=+this.value;$('zv').textContent=t.z.toFixed(1);draw()};
+cv.addEventListener('pointerdown',function(e){
+ var p=pt(e),ids=Object.keys(ptrs);
+ if(!ids.length){var k=hit(p);if(k<0)return;sel=k;syncZoom();drag={k:k,px:p.x,py:p.y};pinch=null}
+ else if(drag&&ids.length===1){pinch={d:dist(ptrs[ids[0]],p)||1,z:imgs[drag.k].z}}
+ else return;
+ ptrs[e.pointerId]=p;cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove',function(e){
+ if(!drag||!ptrs[e.pointerId])return;var p=pt(e),t=imgs[drag.k],r=rects[drag.k],ids=Object.keys(ptrs);
+ ptrs[e.pointerId]=p;
+ if(pinch&&ids.length===2){t.z=Math.max(1,Math.min(4,pinch.z*dist(ptrs[ids[0]],ptrs[ids[1]])/pinch.d));syncZoom();draw();return}
+ if(ids.length>1)return;
+ var rx=t.w-r.sw,ry=t.h-r.sh;
+ if(ry>0.5)t.oy=Math.max(0,Math.min(1,t.oy-(p.y-drag.py)/r.sc/ry));
+ if(rx>0.5)t.ox=Math.max(0,Math.min(1,t.ox-(p.x-drag.px)/r.sc/rx));
+ drag.px=p.x;drag.py=p.y;draw();
+});
+function up(e){delete ptrs[e.pointerId];var ids=Object.keys(ptrs);pinch=null;if(!ids.length)drag=null;else if(drag){var q=ptrs[ids[0]];drag.px=q.x;drag.py=q.y}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+/* descarga JPEG */
+$('dl').onclick=async function(){
+ var btn=this;btn.disabled=true;$('msg').textContent='Generando JPEG…';
+ try{
+  var blob=null,caps=[36e6,16.7e6,8e6];
+  for(var q=0;q<caps.length&&!blob;q++){
+   try{var c=document.createElement('canvas'),cx=c.getContext('2d');render(c,cx,16000,caps[q]);
+    if(cx.getImageData(0,0,1,1).data[3]!==255)continue;
+    blob=await new Promise(function(r){c.toBlob(r,'image/jpeg',0.98)});
+    if(blob&&blob.size<1000)blob=null;
+   }catch(err){blob=null}
+  }
+  if(!blob)throw new Error('blob');
+  var name=(mode==='ind'?'foto-con-marco-':'historia-'+MODES[mode].n+'f-')+Date.now()+'.jpg';
+  if(dlApi){await dlApi.save({filename:name,data:blob});$('msg').textContent='Listo. Guárdala en tu galería desde el menú que aparece.'}
+  else{
+   var file=new File([blob],name,{type:'image/jpeg'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});$('msg').textContent='Listo.'}
+   else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Descarga iniciada.'}
+  }
+ }catch(e){$('msg').textContent=(e&&(e.code==='declined'||e.name==='AbortError'))?'Cancelado.':'No se pudo guardar. Prueba de nuevo.'}
+ btn.disabled=false;
+};
+
+try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){dlApi=d}).catch(function(){})}catch(e){}
+setColor('#ffffff');
+})();
 </script>
 </body>
 </html>
