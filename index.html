@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#b00020;color:#fff;padding:10px;border-radius:10px;font:12px system-ui';d.textContent='Error: '+e.message+' (línea '+(e.lineno||'?')+')';(document.body||document.documentElement).appendChild(d)});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enmarca</title>
@@ -141,12 +142,14 @@ function show(id){screens.forEach(function(s){$(s).hidden=s!==id});window.scroll
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-go]');if(!b)return;
  var g=b.dataset.go;
- if(g==='home'){history.back();return}
+ if(g==='home'){goBack('home');return}
  if(MODES[g])open(g);else show(g);
- history.pushState({v:g},'','#'+g);
+ try{history.pushState({v:g},'','#'+g)}catch(err){hist=false}
 });
-$('back').onclick=function(){history.back()};
-history.replaceState({v:'home'},'',location.pathname+location.search);
+var hist=true;
+function goBack(t){if(hist)history.back();else show(t)}
+$('back').onclick=function(){goBack(MODES[mode].back)};
+try{history.replaceState({v:'home'},'',location.pathname+location.search)}catch(err){hist=false}
 window.addEventListener('popstate',function(e){var v=(e.state&&e.state.v)||'home';if(MODES[v])open(v);else show(v)});
 
 var RATIOS={'1:1':1,'4:3':4/3,'16:9':16/9,'9:16':9/16};
